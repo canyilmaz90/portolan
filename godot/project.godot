@@ -92,3 +92,27 @@ forest_ground={
 "type": "float",
 "value": 0.0
 }
+forest_fine_near={
+"type": "vec4",
+"value": Vector4(-1000, -1000, 0, 1)
+}
+forest_fine_fade={
+"type": "float",
+"value": 0.0
+}
+forest_fine_trees={
+"type": "sampler2D",
+"value": ""
+}
+forest_fine_lattice={
+"type": "vec4",
+"value": Vector4(0, 0, 1, 0)
+}
+built_region={
+"type": "sampler2D",
+"value": ""
+}
+built_rect={
+"type": "vec4",
+"value": Vector4(-100, -100, 1, 1)
+}

@@ -9,8 +9,9 @@ render_mode blend_disabled, unshaded;
 
 void fragment() {
 	ivec2 texel = ivec2(floor(FRAGCOORD.xy));
-	int side = int(forest_lattice.z);
+	vec4 lattice = fine ? forest_fine_lattice : forest_lattice;
+	int side = int(lattice.z);
 	int layer = texel.y / side;
-	ivec2 cell = ivec2(forest_lattice.xy) + ivec2(texel.x, texel.y - layer * side);
+	ivec2 cell = ivec2(lattice.xy) + ivec2(texel.x, texel.y - layer * side);
 	COLOR = lattice_cell(cell, layer);
 }

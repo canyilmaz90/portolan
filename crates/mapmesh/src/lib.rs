@@ -7,6 +7,7 @@
 
 mod bands;
 mod build;
+mod built;
 mod city;
 mod coast;
 mod flats;
@@ -23,6 +24,8 @@ mod sizes;
 mod water;
 
 pub use build::{Mesh, Shore, Tile, borders, build, shores, smooth_borders};
+pub use built::share as built_share;
+pub use city::miller_lat_lon;
 pub use city::{
     City, Geometry as CityGeometry, Ground as CityGround, LOMBARD, Link as CityLink, Neighbor as CityNeighbor,
     Site as CitySite, Stretch as RoadStretch, Tree as CityTree, VENETIAN, VENICE, Wet, city, houses_built,

@@ -345,3 +345,49 @@ fn the_arno_runs_by_florence_and_pisa_where_it_did_as_the_towns_see_it() {
         }
     }
 }
+
+#[test]
+fn rivers_in_the_built_region_are_as_wide_as_in_life_at_its_one_scale() {
+    // (P-62: within Italy, each river drawn K = 5 times as wide as it ran; outside, as before.) The Po at Cremona
+    // some 350 metres, the Arno below Pisa some 110.
+    let read = |name: &str| {
+        let path = format!("{}/../../godot/data/map/{name}", env!("CARGO_MANIFEST_DIR"));
+        let mut bytes = Vec::new();
+        ruzstd::decoding::StreamingDecoder::new(std::fs::File::open(&path).unwrap())
+            .unwrap()
+            .read_to_end(&mut bytes)
+            .unwrap();
+        bytes
+    };
+    let rivers = portolan_mapmesh::parse_rivers(&read("rivers.bin.zst")).unwrap();
+    let mut shapes = portolan_mapmesh::parse(&read("shapes_max.bin.zst")).unwrap();
+    portolan_mapmesh::smooth_borders(&mut shapes);
+    let (borders, shores) = (portolan_mapmesh::borders(&shapes), portolan_mapmesh::shores(&shapes));
+    let bands = portolan_mapmesh::river_bands(&rivers, &borders, &shores, None, &[], MAP_WIDTH);
+    let project = |lon: f32, lat: f32| {
+        let m = |d: f32| 1.25 * (std::f32::consts::FRAC_PI_4 + 0.4 * d.to_radians()).tan().ln();
+        [(lon + 180.0) / 360.0 * MAP_WIDTH, (m(84.0) - m(lat)) * MAP_WIDTH / std::f32::consts::TAU]
+    };
+    let half_at = |p: [f32; 2]| {
+        let mut best = (f32::MAX, 0.0);
+        for band in &bands {
+            for (q, h) in band.points.iter().zip(&band.half) {
+                let d = (q[0] - p[0]).hypot(q[1] - p[1]);
+                if d < best.0 {
+                    best = (d, *h);
+                }
+            }
+        }
+        assert!(best.0 < 0.5, "no river near {p:?}");
+        best.1
+    };
+    for (lon, lat, metres) in [(10.012f32, 45.115f32, 350.0f32), (10.43, 43.72, 110.0)] {
+        let per_px = 40_075_000.0 / MAP_WIDTH * lat.to_radians().cos();
+        let width = 2.0 * half_at(project(lon, lat)) * per_px / 5.0;
+        // (Its width swells and narrows along it, some 0.7 to 1.45 times.)
+        assert!(
+            (0.6 * metres..1.6 * metres).contains(&width),
+            "{lon}, {lat}: {width} metres in life, not some {metres}"
+        );
+    }
+}

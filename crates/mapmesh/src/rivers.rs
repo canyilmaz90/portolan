@@ -47,8 +47,121 @@ pub fn parse_rivers(bytes: &[u8]) -> Result<Vec<River>, String> {
             *point = corrected(*point);
         }
         pinned(&mut river.points);
+        florence(&mut river.points);
     }
     Ok(rivers)
+}
+
+/// How far from the Ponte Vecchio (metres in life) Florence's Arno is drawn at the town's one scale (`city::K`, its
+/// walls, bridges and embankments: `towns-1490.json`'s `laid`), and how far out it is back on its true course.
+const FLORENCE_WALLED: f32 = 1500.0;
+const FLORENCE_EASED: f32 = 11_000.0;
+
+/// Florence's Arno, through the town as the town is drawn (`towns-1490.json`'s `laid`: its walls, bridges and
+/// buildings at `city::K` times their true distance from the Ponte Vecchio, the same each way), so that its four
+/// bridges and its embankments stand where they did on its banks: its centreline as OpenStreetMap surveys it (ODbL,
+/// the file's `river`, from the Cascine to below San Niccolò) in for the line's points about the town, drawn K times
+/// as far from the Ponte Vecchio (11.2531 E, 43.768 N) within `FLORENCE_WALLED` of it, and eased from there out onto
+/// its true course by `FLORENCE_EASED` (each point along the way it lies from the bridge: P-58 pass 4, P-62).
+fn florence(points: &mut Vec<[f32; 2]>) {
+    use std::sync::OnceLock;
+    /// The town's centre (lon, lat) and the Arno's surveyed centreline.
+    type Laid = ([f32; 2], Vec<[f32; 2]>);
+    static LAID: OnceLock<Option<Laid>> = OnceLock::new();
+    let Some((centre, line)) = LAID.get_or_init(|| {
+        let v: serde_json::Value = serde_json::from_str(include_str!("../../../data/map/towns-1490.json")).ok()?;
+        v["towns"].as_array()?.iter().find_map(|t| {
+            let laid = &t["laid"];
+            let c = laid["centre"].as_array()?;
+            let c = [c[0].as_f64()? as f32, c[1].as_f64()? as f32];
+            if (c[0] - 11.2531).abs() > 0.01 || (c[1] - 43.768).abs() > 0.01 {
+                return None;
+            }
+            let line = laid["river"]
+                .as_array()?
+                .iter()
+                .filter_map(|p| Some([p[0].as_f64()? as f32, p[1].as_f64()? as f32]))
+                .collect::<Vec<_>>();
+            Some((c, line))
+        })
+    }) else {
+        return;
+    };
+    const WIDTH: f32 = 8192.0;
+    let r = 40_075_000.0 / std::f32::consts::TAU;
+    let top = 1.25 * (std::f32::consts::FRAC_PI_4 + 0.4 * 84f32.to_radians()).tan().ln();
+    let project = |[lon, lat]: [f32; 2]| {
+        let y = 1.25 * (std::f32::consts::FRAC_PI_4 + 0.4 * lat.to_radians()).tan().ln();
+        [(lon + 180.0) / 360.0 * WIDTH, (top - y) * WIDTH / std::f32::consts::TAU]
+    };
+    let cos = centre[1].to_radians().cos();
+    let metres_lon_lat =
+        |[lon, lat]: [f32; 2]| [(lon - centre[0]).to_radians() * r * cos, (lat - centre[1]).to_radians() * r];
+    let metres = |p: [f32; 2]| {
+        let (lat, lon) = crate::city::miller_lat_lon(WIDTH as usize, p);
+        metres_lon_lat([lon, lat])
+    };
+    let c = project(*centre);
+    // Only the river that runs through the town.
+    if !points.iter().any(|p| (p[0] - c[0]).hypot(p[1] - c[1]) < 1.5) {
+        return;
+    }
+    let (west, east) =
+        line.iter().map(|p| metres_lon_lat(*p)[0]).fold((f32::MAX, f32::MIN), |(a, b), x| (a.min(x), b.max(x)));
+    let about = |p: &[f32; 2]| {
+        let m = metres(*p);
+        m[0] >= west - 200.0 && m[0] <= east + 200.0 && m[1].abs() < 4000.0
+    };
+    let eastward = points[points.len() - 1][0] > points[0][0];
+    let mut survey: Vec<[f32; 2]> = line.iter().map(|p| project(*p)).collect();
+    if survey.first().map(|p| p[0]) > survey.last().map(|p| p[0]) {
+        survey.reverse();
+    }
+    if !eastward {
+        survey.reverse();
+    }
+    // The line's points about the town give way to the survey's, where the line crosses the town.
+    let at = match points.iter().position(about) {
+        Some(first) => {
+            let last = points.iter().rposition(about).unwrap_or(first);
+            points.drain(first..=last);
+            first
+        }
+        None => match points.windows(2).position(|w| (w[0][0] - c[0]) * (w[1][0] - c[0]) <= 0.0) {
+            Some(k) => k + 1,
+            None => return,
+        },
+    };
+    points.splice(at..at, survey);
+    // Every 200 metres or so near the town, so that it eases smoothly.
+    let per_px = 40_075_000.0 / WIDTH * cos;
+    let step = 200.0 / per_px;
+    let mut fine = Vec::with_capacity(points.len());
+    for w in points.windows(2) {
+        let near = (w[0][0] - c[0]).hypot(w[0][1] - c[1]) * per_px < 1.3 * FLORENCE_EASED;
+        let n = if near { ((w[1][0] - w[0][0]).hypot(w[1][1] - w[0][1]) / step).ceil().max(1.0) as usize } else { 1 };
+        for k in 0..n {
+            let t = k as f32 / n as f32;
+            fine.push([w[0][0] + (w[1][0] - w[0][0]) * t, w[0][1] + (w[1][1] - w[0][1]) * t]);
+        }
+    }
+    fine.extend(points.last());
+    let k = crate::city::K;
+    let slope = (FLORENCE_EASED - k * FLORENCE_WALLED) / (FLORENCE_EASED - FLORENCE_WALLED);
+    for p in &mut fine {
+        let m = metres(*p);
+        let d = m[0].hypot(m[1]);
+        if d >= FLORENCE_EASED || d < 1e-3 {
+            continue;
+        }
+        let drawn = if d <= FLORENCE_WALLED { k * d } else { k * FLORENCE_WALLED + (d - FLORENCE_WALLED) * slope };
+        let laid = [c[0] + m[0] * drawn / d / per_px, c[1] - m[1] * drawn / d / per_px];
+        // (Laid as the town's survey is, the same each way; on the map's own projection again toward its end.)
+        let t = ((d - (FLORENCE_EASED - 3000.0)) / 3000.0).clamp(0.0, 1.0);
+        let t = t * t * (3.0 - 2.0 * t);
+        *p = [laid[0] + (p[0] - laid[0]) * t, laid[1] + (p[1] - laid[1]) * t];
+    }
+    *points = fine;
 }
 
 /// Where Natural Earth's line of a river runs on the wrong side of a great town's heart, and how far it must move
@@ -72,7 +185,7 @@ pub fn parse_rivers(bytes: &[u8]) -> Result<Vec<River>, String> {
 ///
 /// Every point of every river moves by the same function of where it is, so rivers that meet still meet.
 const COURSES: [([f32; 2], [f32; 2], f32, f32); 3] = [
-    ([4352.0, 1544.95], [0.0, 0.33], 1.4, 3.2),
+    ([4352.0, 1544.95], [0.0, 0.33], 2.2, 3.8),
     ([4271.0, 1508.8], [0.65, 0.0], 1.2, 3.0),
     ([4332.69, 1546.68], [0.0, 0.1], 1.0, 2.4),
 ];
@@ -86,48 +199,21 @@ const COURSES: [([f32; 2], [f32; 2], f32, f32); 3] = [
 ///   at 10.402 E, 43.716 N, the Ponte della Spina by the Fortezza at 10.409 E, 43.715 N, `towns-1490.json`), turning
 ///   toward the sea at the Cittadella; the town's bridges, square to its course, stood askew to one another and to
 ///   the river as it was seen (P-58).
-/// - Florence: the Arno through the town as the town is drawn (`towns-1490.json`'s `laid`: its walls, bridges and
-///   buildings at 2.5 times their true distance from the Ponte Vecchio, the same each way), so that its four
-///   bridges and its embankments stand where they did on its banks: its centreline as OpenStreetMap surveys it (ODbL),
-///   from the Cascine to below San Niccolo, scaled 2.5 times about the Ponte Vecchio (11.2531 E, 43.768 N) within the
-///   walls and eased back to its true course a kilometre and a half beyond them (P-58, pass 4).
-const PINS: [(f32, f32, &[[f32; 2]]); 2] = [
-    (
-        4331.0,
-        4333.40,
-        &[
-            [4331.66, 1546.72],
-            [4331.92, 1546.55],
-            [4332.13, 1546.54],
-            [4332.32, 1546.60],
-            [4332.61, 1546.68],
-            [4332.76, 1546.73],
-            [4333.05, 1546.81],
-        ],
-    ),
-    (
-        4351.1,
-        4353.2,
-        &[
-            [4351.211, 1544.877],
-            [4351.308, 1544.929],
-            [4351.328, 1544.925],
-            [4351.51, 1544.951],
-            [4351.585, 1544.974],
-            [4351.614, 1544.988],
-            [4351.953, 1545.184],
-            [4352.143, 1545.286],
-            [4352.311, 1545.368],
-            [4352.408, 1545.392],
-            [4352.558, 1545.398],
-            [4352.775, 1545.421],
-            [4352.866, 1545.444],
-            [4352.91, 1545.465],
-            [4353.022, 1545.493],
-            [4353.083, 1545.494],
-        ],
-    ),
-];
+///
+/// (Florence's Arno is laid as the town is: `florence`.)
+const PINS: [(f32, f32, &[[f32; 2]]); 1] = [(
+    4331.0,
+    4333.40,
+    &[
+        [4331.66, 1546.72],
+        [4331.92, 1546.55],
+        [4332.13, 1546.54],
+        [4332.32, 1546.60],
+        [4332.61, 1546.68],
+        [4332.76, 1546.73],
+        [4333.05, 1546.81],
+    ],
+)];
 
 /// `points` with each of `PINS` laid in, in the river's own order.
 fn pinned(points: &mut Vec<[f32; 2]>) {
@@ -281,6 +367,102 @@ pub fn river_bands(
 const LEAST_WIDTH: f32 = 0.1;
 const WIDTH_PER_WEIGHT: f32 = 0.12;
 const BANKS: f32 = 1.3;
+
+/// Each river of the built region (`built`, Italy) as wide as it ran about 1490, in metres, at points on its course
+/// (lon, lat, on Natural Earth's line): drawn `city::K` times as wide there (P-62's one scale), eased between them.
+/// - The Po: some 120 metres at Turin, growing to 300 to 400 in its middle and lower course, where its low-water
+///   channel ran between wide sandbanks (Autorità di bacino del fiume Po, the channel's widths along the middle Po;
+///   Piacenza's and Cremona's bridges of boats, some 300 to 400 metres long in the 15th and 16th centuries).
+/// - The Arno: some 90 metres at Florence (the Ponte Vecchio of 1345 spans it in three arches, 95 metres from bank to
+///   bank; the Carraia and Santa Trinita alike), a little more at Pisa (the Ponte di Mezzo), half that above Arezzo.
+/// - The Tiber: some 90 metres at Rome (Ponte Sisto of 1475, four arches, some 100 metres from bank to bank), less
+///   upstream.
+/// - The Adige: some 90 metres at Verona (Ponte Pietra, 95 metres from bank to bank), 70 at Trento.
+/// - The Ticino: some 150 metres at Pavia (the Ponte Coperto of 1351-1354 crossed it on seven arches).
+/// - The lesser rivers by their order: the Tanaro and the Piave some 80 (the Piave's water within its kilometre of
+///   gravel), the Volturno 60, the Oglio and the Reno 50, the Mincio 40; a river not listed by its weight on Natural
+///   Earth's line, from some 25 metres (a brook) to 80.
+const TRUE_WIDTHS: [([f32; 2], f32); 26] = [
+    ([7.673, 45.081], 120.0),
+    ([8.453, 45.151], 180.0),
+    ([9.691, 45.074], 300.0),
+    ([10.012, 45.115], 350.0),
+    ([10.413, 44.985], 380.0),
+    ([10.750, 45.052], 380.0),
+    ([11.455, 44.938], 400.0),
+    ([12.088, 44.991], 400.0),
+    ([11.255, 43.779], 90.0),
+    ([10.943, 43.737], 100.0),
+    ([10.400, 43.720], 110.0),
+    ([11.816, 43.498], 50.0),
+    ([12.467, 41.898], 90.0),
+    ([12.386, 42.467], 70.0),
+    ([12.434, 43.071], 40.0),
+    ([11.003, 45.439], 90.0),
+    ([11.118, 46.070], 70.0),
+    ([11.317, 45.201], 100.0),
+    ([9.157, 45.183], 150.0),
+    ([8.683, 45.648], 100.0),
+    ([10.223, 45.232], 50.0),
+    ([10.749, 45.169], 40.0),
+    ([11.278, 44.439], 50.0),
+    ([12.375, 45.763], 80.0),
+    ([14.100, 41.107], 60.0),
+    ([8.590, 44.921], 80.0),
+];
+/// How near a river's course (map pixels) a point of `TRUE_WIDTHS` must lie to be its own.
+const TRUE_NEAR: f32 = 1.0;
+
+/// A river of `weight` not listed in `TRUE_WIDTHS`: its width in life by its order (metres).
+fn unlisted_metres(weight: f32) -> f32 {
+    (25.0 + 220.0 * (weight - 0.15)).clamp(20.0, 80.0)
+}
+
+/// At each point of `path`: how wide it ran in life if `TRUE_WIDTHS` gives it (metres), how much the built region's
+/// one scale holds there (`built::share`), and the metres a map pixel spans there.
+fn true_widths(path: &[[f32; 2]], map_width: f32) -> Vec<(Option<f32>, f32, f32)> {
+    let near = |c: [f32; 2]| {
+        path.windows(2)
+            .map(|w| {
+                let (d, l) = ([w[1][0] - w[0][0], w[1][1] - w[0][1]], (w[1][0] - w[0][0]).hypot(w[1][1] - w[0][1]));
+                let t = if l > 1e-9 {
+                    (((c[0] - w[0][0]) * d[0] + (c[1] - w[0][1]) * d[1]) / (l * l)).clamp(0.0, 1.0)
+                } else {
+                    0.0
+                };
+                (c[0] - w[0][0] - t * d[0]).hypot(c[1] - w[0][1] - t * d[1])
+            })
+            .fold(f32::MAX, f32::min)
+    };
+    let project = |[lon, lat]: [f32; 2]| {
+        let top = 1.25 * (std::f32::consts::FRAC_PI_4 + 0.4 * 84f32.to_radians()).tan().ln();
+        let y = 1.25 * (std::f32::consts::FRAC_PI_4 + 0.4 * lat.to_radians()).tan().ln();
+        [(lon + 180.0) / 360.0 * map_width, (top - y) * map_width / std::f32::consts::TAU]
+    };
+    let own: Vec<([f32; 2], f32)> =
+        TRUE_WIDTHS.iter().map(|(at, m)| (project(*at), *m)).filter(|(at, _)| near(*at) < TRUE_NEAR).collect();
+    path.iter()
+        .map(|p| {
+            let (lat, lon) = crate::city::miller_lat_lon(map_width as usize, *p);
+            let share = crate::built::share(lon, lat);
+            let per_px = 40_075_000.0 / map_width * lat.to_radians().cos();
+            if share <= 0.0 {
+                return (None, 0.0, per_px);
+            }
+            let metres = if own.is_empty() {
+                None
+            } else {
+                // The two nearest points of its own, weighed by how near.
+                let mut by: Vec<(f32, f32)> =
+                    own.iter().map(|(at, m)| ((at[0] - p[0]).hypot(at[1] - p[1]).max(1e-3), *m)).collect();
+                by.sort_by(|a, b| a.0.total_cmp(&b.0));
+                let (sum, w) = by.iter().take(2).fold((0.0, 0.0), |(s, w), (d, m)| (s + m / d, w + 1.0 / d));
+                Some(sum / w)
+            };
+            (metres, share, per_px)
+        })
+        .collect()
+}
 
 /// `build_rivers`, of rivers drawn as their points have them; each one's band into `bands`.
 /// `ground`: the terrain's heights, if known, and the towns (`build_rivers`).
@@ -598,6 +780,8 @@ fn strips(
 
         let n = path.len();
         let seg_len: Vec<f32> = path.windows(2).map(|w| gap(w[0], w[1]).max(1e-6)).collect();
+        // Within the built region, as wide as it ran in life times K (P-62).
+        let in_life = true_widths(&path, map_width);
         let seg_dir: Vec<[f32; 2]> =
             path.windows(2).zip(&seg_len).map(|(w, &l)| [(w[1][0] - w[0][0]) / l, (w[1][1] - w[0][1]) / l]).collect();
         let seg_norm: Vec<[f32; 2]> = seg_dir.iter().map(|&d| [-d[1], d[0]]).collect();
@@ -727,8 +911,11 @@ fn strips(
             let wave = 0.65 * noise1(vary_phase + seed) + 0.35 * noise1(2.2 * vary_phase + seed + 40.0);
             let bend = smooth_bends[k];
             let bend_swell = 0.18 * smoothstep(0.12, 0.65, bend.abs()) * settle * urban_vary;
+            let (listed, share, per_px) = in_life[k];
+            let own = 1.0
+                + (listed.unwrap_or_else(|| unlisted_metres(weight)) * crate::city::K / per_px / width - 1.0) * share;
             let vary =
-                (1.0 + (VARY + VARY_BRAIDED * braid) * wave * settle * urban_vary + bend_swell).clamp(0.72, 1.45);
+                (1.0 + (VARY + VARY_BRAIDED * braid) * wave * settle * urban_vary + bend_swell).clamp(0.72, 1.45) * own;
             let bed = 1.0 + BED * braid;
             // A braided river runs straight down its bed: its threads wander, not its course.
             let swing =

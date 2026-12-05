@@ -18,8 +18,8 @@
 //!   A border on a way's verge, the water's edge or a farmstead's yard is laid on that edge itself. A border between
 //!   two fields is drawn as walked and ploughed, never ruled (`Plan::natural`: its own bow, now and then a kink, a
 //!   fine wobble, its nodes moved off the grid); a field's corners are rounded as drawn (`eased_corners`).
-//! - **Sizes and proportions.** As laid, a field's area runs from some 10 to 100 times a house's footprint as drawn
-//!   (HOUSE), about 50 in the plain and 30 in the hills, less on the slopes (the user: "20x-100x"); its proportion
+//! - **Sizes and proportions.** At the one scale (P-62, `K`): a field is drawn K times as long and wide as it was
+//!   in 1490, so as laid its area is its true area times K squared (`FIELD_HECTARES`, by its region); its proportion
 //!   about 2 (median 1.95), within 1 and 3 for all but a few (the Emilian piantata's strips ran some 30-35 by 60-80
 //!   metres, IGM, Atlante dei tipi geografici; the Ager Centuriatus of the Po plain, its 710-metre squares cut into
 //!   strips and plots).
@@ -113,20 +113,38 @@ const RIVER: u8 = 4;
 /// past STEEPEST, where the woods and the pasture are.
 const TERRACED: f32 = 300.0;
 const STEEPEST: f32 = 1000.0;
-/// A house's footprint as drawn, in square units: a cottage 0.06-0.11 along its street by 0.08-0.11 deep
-/// (`frontage`), a podere's house 0.12 by 0.072. The fields' areas are reckoned in it.
-const HOUSE: f32 = 0.0082;
+/// `hectares` of land in life as drawn at the one scale (`K` times as long, K squared times the area), in square
+/// units of the layout.
+const fn drawn_hectares(hectares: f32) -> f32 {
+    hectares * 1.0e4 * K * K / (UNIT_METRES * UNIT_METRES)
+}
+/// A field's area in life, its median by where it lies (hectares; P-62, the user's one scale):
+/// - the Tuscan hills' (`TUSCAN`, and Rome's and the Po plain's hills): the podere's many small pieces under the
+///   mezzadria, each a few staiora (the Florentine staioro some 525 square metres): the Bigallo's and the hospitals'
+///   field plans of the Florentine contado give pieces of 1.5 to 4.5 staiora and whole poderi near the town of 51 to
+///   70 (their cabrei, a little later than 1490: Imago Tusciae, Università di Siena), and Sereni (Storia del
+///   paesaggio agrario italiano, 1961) the coltura promiscua's small fields between rows of vines on trees: some half
+///   a hectare;
+/// - the Po plain's (`LOMBARD`, `VENETIAN` on the level): larger, the cascina's fields between its irrigation ditches
+///   and the piantata's strips (30-35 by 60-80 metres: IGM, Atlante dei tipi geografici), some 1.5 hectares;
+/// - the south's (`SOUTHERN`): the open fields of the masserie and the latifondi, unhedged cereal land laid out in
+///   great pieces (Sereni), some 4 hectares;
+/// - Liguria's (`LIGURIAN`): terraces and vineyards on the slopes, a fifth of a hectare.
+const FIELD_HECTARES: [(u8, f32); 6] =
+    [(LIGURIAN, 0.2), (LOMBARD, 1.5), (TUSCAN, 0.5), (ROMAN, 1.0), (SOUTHERN, 4.0), (VENETIAN, 1.5)];
+/// The hills' fields of a plain's region (the Lombard and Venetian prealps, the Oltrepò): as Tuscany's.
+const HILL_HECTARES: f32 = 0.5;
+/// How much of what is wanted a field comes out as laid: cut from the land's cells, against its ways and water, the
+/// fields come out squatter and smaller than drawn for (the median about two thirds).
+const LAID: f32 = 0.64;
 /// Fields' proportions (long side over short, drawn from N(ASPECT, ASPECT_SPREAD) within 1.25 and 2.9) and their
-/// areas: lognormal about PLAIN_AREA (HILL_AREA on the hills, less on the slopes) by AREA_SPREAD in its logarithm.
-/// Both are drawn above what is wanted as laid: cut from the land's cells, against its ways and water, the fields come
-/// out squatter and smaller (as laid, median about 1.95 and 50 houses in the plain). What is left smaller than
-/// LEAST_FIELD is joined to a neighbor, or left to grass.
+/// areas: lognormal about their region's (`FIELD_HECTARES`, less on the slopes) by AREA_SPREAD in its logarithm, drawn
+/// above what is wanted as laid (`LAID`; as laid, the proportion's median about 1.95). What is left smaller than
+/// LEAST_FIELD (a tenth of a hectare in life) is joined to a neighbor, or left to grass.
 const ASPECT: f32 = 2.4;
 const ASPECT_SPREAD: f32 = 0.4;
-const PLAIN_AREA: f32 = 78.0 * HOUSE;
-const HILL_AREA: f32 = 52.0 * HOUSE;
 const AREA_SPREAD: f32 = 0.5;
-const LEAST_FIELD: f32 = 6.0 * HOUSE;
+const LEAST_FIELD: f32 = drawn_hectares(0.1);
 /// How farmed the land must be to be cut into fields (`Plan::farmed`): the fields there show hardly at all.
 const FARMED_FROM: f32 = 0.1;
 /// How far the cuts between fields bend, and over what length: one broad sway over the country, so neighbors' sides
@@ -1396,8 +1414,12 @@ impl Plan<'_, '_> {
                 );
                 let grade = self.grade.sample(mid);
                 let hilly = !self.plain || grade > TERRACED;
-                let median =
-                    if hilly { HILL_AREA * (1.0 - 0.3 * smoothstep(TERRACED, 900.0, grade)) } else { PLAIN_AREA };
+                let hectares = if self.plain && hilly {
+                    HILL_HECTARES
+                } else {
+                    FIELD_HECTARES.iter().find(|(s, _)| *s == self.c.style).map_or(HILL_HECTARES, |(_, h)| *h)
+                };
+                let median = drawn_hectares(hectares) / LAID * (1.0 - 0.3 * smoothstep(TERRACED, 900.0, grade));
                 let want = (median * (AREA_SPREAD * normal(&mut rng)).exp()).clamp(0.4 * median, 2.5 * median);
                 let r = (ASPECT + ASPECT_SPREAD * normal(&mut rng)).clamp(1.25, 2.9);
                 let short = (want / r).sqrt();
@@ -2009,8 +2031,9 @@ impl Plan<'_, '_> {
             let south = matches!(self.c.style, ROMAN | SOUTHERN);
             if piantata {
                 // Vines hung on rows of pollard maples and elms, the corn sown between.
-                let gap = trees.range(0.12, 0.2);
-                self.rows(&outline, mid, long, (gap, 0.058, (0.45, 0.62), 0.12), 99, &[TREE_POLLARD], &mut trees);
+                // (Rows some 25 to 35 metres apart, their pollards every 5 or 6: Sereni; at the one scale.)
+                let gap = trees.range(0.1, 0.14);
+                self.rows(&outline, mid, long, (gap, 0.023, (0.6, 0.8), 0.12), 99, &[TREE_POLLARD], &mut trees);
             } else if copse {
                 // A few great clumps of old standards over the grazing.
                 let kinds: &[u32] = if self.plain {
@@ -2022,7 +2045,7 @@ impl Plan<'_, '_> {
                 };
                 for _ in 0..(size / 0.12).ceil() as usize {
                     if let Some(p) = inside(&outline, &mut trees) {
-                        let count = trees.pick(&[3, 4, 5, 6]);
+                        let count = trees.pick(&[6, 8, 10, 12]);
                         self.clump(p, trees.range(0.045, 0.075), count, kinds, 1.2, &mut trees);
                     }
                 }
@@ -2031,15 +2054,17 @@ impl Plan<'_, '_> {
                 // promiscua: specialised groves are mostly of the 19th century, Sereni).
                 let up = self.uphill.get(mid).unwrap_or([0.0, 0.0]);
                 let along = if length(up) > 0.5 { turn(up) } else { long };
+                // (A grove's olives some 8 to 10 metres apart each way; through the corn, a row or two 20 to 30
+                // metres apart: at the one scale.)
                 let (gap, rows, missing) = if crop == Crop::Olives {
-                    (trees.range(0.085, 0.115), 99, 0.3)
+                    (trees.range(0.032, 0.04), 99, 0.3)
                 } else {
-                    (trees.range(0.1, 0.14), trees.pick(&[1, 1, 2, 2, 3]), 0.25)
+                    (trees.range(0.08, 0.11), trees.pick(&[1, 1, 2, 2, 3]), 0.25)
                 };
-                self.rows(&outline, mid, along, (gap, 0.075, (0.55, 0.85), missing), rows, &[TREE_OLIVE], &mut trees);
+                self.rows(&outline, mid, along, (gap, 0.032, (0.55, 0.85), missing), rows, &[TREE_OLIVE], &mut trees);
             } else if farm.is_some_and(|x| length(sub(self.farms[x].yard, mid)) < 0.7) && trees.chance(0.06) {
                 // An orchard by the farm.
-                self.rows(&outline, mid, long, (0.085, 0.068, (0.5, 0.8), 0.2), 99, &[TREE_WALNUT], &mut trees);
+                self.rows(&outline, mid, long, (0.04, 0.038, (0.5, 0.8), 0.2), 99, &[TREE_WALNUT], &mut trees);
             } else if trees.chance(if sown { 0.22 } else { 0.4 }) {
                 // A lone tree or a few, an oak or a walnut left standing: anywhere in a meadow or the grazing, in the
                 // plough only by its edge, never out in its furrows.
@@ -2115,7 +2140,9 @@ impl Plan<'_, '_> {
     /// A tree at `p`, if its foot stands clear of the ways (its crown may lean over a lane's verge), the water and
     /// the farmsteads.
     fn tree(&mut self, p: P2, size: f32, kind: u32, rng: &mut Rng) {
-        let crown = 0.06 * size * if kind == TREE_CYPRESS { 0.45 } else { 1.0 };
+        // At the one scale (`TREE_FINE`, then its species' own size: `crown_metres`).
+        let size = size * TREE_FINE;
+        let crown = 0.06 * size * crown_metres(kind) / 12.0 * if kind == TREE_CYPRESS { 0.45 } else { 1.0 };
         let dry = |q: P2| matches!(self.land.get(q), Some(OPEN) | Some(STEEP)) && self.owner.get(q) == Some(0);
         let under = [[0.0, 0.0], [crown, 0.0], [-crown, 0.0], [0.0, crown], [0.0, -crown]];
         if self.clearance(p) > 0.5 * crown + 0.008 && under.iter().all(|o| dry(add(p, *o))) {
@@ -2135,8 +2162,8 @@ impl Plan<'_, '_> {
         }
     }
 
-    /// A loose row of trees along `line`, `off` to its right, of `kinds`: a tree about every 0.09, a fifth of them
-    /// gone, each a little off the line and its own size.
+    /// A loose row of trees along `line`, `off` to its right, of `kinds`: a tree about every 0.045 (some 10 to 12
+    /// metres in life, at the one scale), a fifth of them gone, each a little off the line and its own size.
     fn row(&mut self, line: &[P2], off: f32, kinds: &[u32], rng: &mut Rng) {
         let path = Line::new(line.to_vec());
         let mut t = rng.range(0.01, 0.05);
@@ -2148,7 +2175,7 @@ impl Plan<'_, '_> {
                 let kind = rng.pick(kinds);
                 self.tree(p, size, kind, rng);
             }
-            t += 0.09 * rng.range(0.7, 1.3);
+            t += 0.045 * rng.range(0.7, 1.3);
         }
     }
 
@@ -2187,7 +2214,7 @@ impl Plan<'_, '_> {
                     continue;
                 }
                 if rng.chance(0.55) {
-                    let count = rng.pick(&[2, 3, 4, 6]);
+                    let count = rng.pick(&[4, 6, 8, 12]);
                     // High up, the mountains' beech and fir; on the Ligurian hills over the sea, maritime pines.
                     let metres = self.c.ground.raised(p);
                     let kinds: &[u32] = if metres > 900.0 {
@@ -2199,7 +2226,7 @@ impl Plan<'_, '_> {
                     };
                     self.clump(p, 0.04, count, kinds, 1.0, &mut rng);
                 } else {
-                    let count = rng.pick(&[1, 2, 3]);
+                    let count = rng.pick(&[2, 4, 6]);
                     self.clump(p, 0.03, count, &[TREE_SHRUB], 1.0, &mut rng);
                 }
             }
@@ -2775,15 +2802,20 @@ mod tests {
     }
 
     #[test]
-    fn fields_are_twenty_to_a_hundred_houses_of_every_size() {
-        for style in [LOMBARD, TUSCAN] {
+    fn fields_are_their_true_size_at_the_one_scale_of_every_size() {
+        for (style, hectares) in [(LOMBARD, 1.5), (TUSCAN, 0.5)] {
             with_country(style, REACH, |c, ways, _| {
                 let plan = plan(c, ways);
-                let mut a: Vec<f32> = plan.fields.iter().map(|f| area(&f.outline).abs() / HOUSE).collect();
+                // Each field's area in life: drawn K times as long and wide.
+                let mut a: Vec<f32> =
+                    plan.fields.iter().map(|f| area(&f.outline).abs() / drawn_hectares(1.0)).collect();
                 a.sort_by(f32::total_cmp);
                 let (low, median, high) = (a[a.len() / 10], a[a.len() / 2], a[a.len() * 9 / 10]);
-                assert!((20.0..=100.0).contains(&median), "style {style}: the median field is {median} houses");
-                assert!(high / low > 2.5, "style {style}: fields from {low} to {high} houses (tenth to ninth tenth)");
+                assert!(
+                    (0.6 * hectares..=1.5 * hectares).contains(&median),
+                    "style {style}: the median field is {median} hectares in life, not some {hectares}"
+                );
+                assert!(high / low > 2.5, "style {style}: fields from {low} to {high} hectares (tenth to ninth tenth)");
             });
         }
     }
@@ -2992,7 +3024,9 @@ mod tests {
                         matches!(plan.land.get(t.at), Some(OPEN) | Some(STEEP)),
                         "style {style}: a tree in the water"
                     );
-                    assert!((0.2..1.6).contains(&t.size), "style {style}: a tree of size {}", t.size);
+                    // At the one scale: its picture K times what it stood in life, a shrub's 3 metres to a tall poplar's 30.
+                    let metres = t.size * TREE_SIZE * crown_metres(t.kind) / 12.0 * UNIT_METRES / K;
+                    assert!((2.0..32.0).contains(&metres), "style {style}: a tree of {metres} metres in life");
                 }
             });
         }
@@ -3064,7 +3098,8 @@ mod tests {
                 for x in &r {
                     bins[(((x - 1.0) / 0.25) as usize).min(9)] += 1;
                 }
-                let mut a: Vec<f32> = plan.fields.iter().map(|f| area(&f.outline).abs() / HOUSE).collect();
+                let mut a: Vec<f32> =
+                    plan.fields.iter().map(|f| area(&f.outline).abs() / drawn_hectares(1.0)).collect();
                 a.sort_by(f32::total_cmp);
                 let q = |x: f32| a[((a.len() - 1) as f32 * x) as usize];
                 let holed = plan.fields.iter().filter(|f| !f.holes.is_empty()).count();
@@ -3074,7 +3109,7 @@ mod tests {
                     r[r.len() / 2]
                 );
                 println!(
-                    "  areas in houses: tenth {} quarter {} median {} three quarters {} ninth tenth {}, least {} most {}",
+                    "  areas in hectares in life: tenth {} quarter {} median {} three quarters {} ninth tenth {}, least {} most {}",
                     q(0.1),
                     q(0.25),
                     q(0.5),

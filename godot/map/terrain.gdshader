@@ -26,6 +26,14 @@ uniform sampler2D canopy_data : filter_linear_mipmap, repeat_enable;
 // Where the trees stand up close (forest.gd, forest_place.gdshaderinc): the canopy under them is their shade.
 global uniform vec4 forest_near;
 global uniform float forest_fade;
+// The same for the built region's own lattice, and the region (forest_place.gdshaderinc's): within it the trees, and
+// the canopy's crowns, are as large as they stood in life, K times over (P-62), FINE_TREES of the rest's.
+global uniform vec4 forest_fine_near;
+global uniform float forest_fine_fade;
+global uniform sampler2D built_region : filter_linear, repeat_disable;
+global uniform vec4 built_rect;
+const float FINE_TREES = 0.33;
+const float FINE_LOD = 0.6;
 // What no tree of the lattice stands on (forest.gd's mask, as forest_place.gdshaderinc reads it): a town's ground,
 // its fields and claimed copses, its roads.
 global uniform sampler2D forest_mask : filter_linear, repeat_disable;
@@ -234,10 +242,21 @@ void fragment() {
 		// thick, the canopy is only the shade between them, and drawn cheaply.
 		// (How many pixels a tree spans here from the camera's distance, as the lattice reckons it: not from the
 		// screen's derivatives, which jump at the mesh's triangles' edges on a slope and drew their straight lines.)
-		float tree_px = 0.055 * abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5
+		// (Within the built region, its own lattice's: its edge wandering with the broad noise. Its trees are small, so
+		// its woods' closing second layer (forest_place.gdshaderinc's l1, from 16.5 pixels) is gone over much of the
+		// view: the canopy is drawn whole under them until that layer stands.)
+		vec2 built_uv = (map_xz - built_rect.xy) / built_rect.zw;
+		float built = any(lessThan(built_uv, vec2(0.0))) || any(greaterThan(built_uv, vec2(1.0))) ? 0.0
+			: textureLod(built_region, built_uv, 0.0).r;
+		bool fine_trees = built > 0.5 + 0.3 * (broad.b - 0.5);
+		float crowns = fine_trees ? FINE_TREES : 1.0;
+		vec4 lattice_near = fine_trees ? forest_fine_near : forest_near;
+		float tree_px = 0.055 * (fine_trees ? FINE_LOD : 1.0) * abs(PROJECTION_MATRIX[1][1]) * VIEWPORT_SIZE.y * 0.5
 			/ max(length(CAMERA_POSITION_WORLD - vec3(map_xz.x, world_y, map_xz.y)), 0.01);
-		float trees_here = forest_fade * (1.0 - smoothstep(forest_near.z, forest_near.w, length(map_xz - forest_near.xy)))
-			* smoothstep(6.0, 12.0, tree_px);
+		float trees_here = (fine_trees ? forest_fine_fade : forest_fade)
+			* (1.0 - smoothstep(lattice_near.z, lattice_near.w, length(map_xz - lattice_near.xy)))
+			* (fine_trees ? smoothstep(16.0, 28.0, tree_px) : smoothstep(6.0, 12.0, tree_px));
+		// (tree_px as the lattices reckon their level of detail: forest_place.gdshaderinc's FINE_LOD.)
 		bool among_trees = trees_here > 0.97;
 		// The cover warped a little, so its texels' squares never show and the woods' edges wander. From afar, four
 		// lookups a map pixel apart, turned: their mean has rounded, wandering edges where one lookup's would show the
@@ -300,7 +319,7 @@ void fragment() {
 				// Two lookups of the canopy at two scales, one turned, with a step of parallax up close. Where the trees
 				// stand thick, only its shade shows between them: one lookup each (the lower crowns between theirs) is enough.
 				bool under = trees_here > 0.97 && side_w < 0.05;
-				vec2 uv_a = canopy_xz / 0.62;
+				vec2 uv_a = canopy_xz / (0.62 * crowns);
 				vec4 alb_a;
 				vec4 dat_a;
 				vec4 alb_b;
@@ -316,8 +335,8 @@ void fragment() {
 					dat_a = texture(canopy_data, uv_a);
 					// Cheap 1-step parallax offset along the view ray from tap A's height (some depth when tilted).
 					vec3 to_cam = normalize(CAMERA_POSITION_WORLD - vec3(map_xz.x, world_y, map_xz.y));
-					vec2 par_off = -to_cam.xz / max(to_cam.y, 0.45) * (alb_a.a - 0.35) * 0.023 * near_fade;
-					vec2 uv_b = (ROT37 * (canopy_xz + par_off)) / 1.04 + vec2(0.37, 0.61);
+					vec2 par_off = -to_cam.xz / max(to_cam.y, 0.45) * (alb_a.a - 0.35) * 0.023 * crowns * near_fade;
+					vec2 uv_b = (ROT37 * (canopy_xz + par_off)) / (1.04 * crowns) + vec2(0.37, 0.61);
 					alb_b = texture(canopy_albedo, uv_b);
 					dat_b = texture(canopy_data, uv_b);
 				}
@@ -330,11 +349,11 @@ void fragment() {
 				float bao = mix(dat_a.b, dat_b.b, tile_w);
 				vec2 side_n = vec2(0.0);
 				if (side_w > 0.0) {
-					vec4 alb_s = texture(canopy_albedo, side_xz / 0.62);
-					vec4 dat_s = texture(canopy_data, side_xz / 0.62);
+					vec4 alb_s = texture(canopy_albedo, side_xz / (0.62 * crowns));
+					vec4 dat_s = texture(canopy_data, side_xz / (0.62 * crowns));
 					if (side_mix > 0.001) {
-						alb_s = mix(alb_s, texture(canopy_albedo, side_xz2 / 0.62), side_mix);
-						dat_s = mix(dat_s, texture(canopy_data, side_xz2 / 0.62), side_mix);
+						alb_s = mix(alb_s, texture(canopy_albedo, side_xz2 / (0.62 * crowns)), side_mix);
+						dat_s = mix(dat_s, texture(canopy_data, side_xz2 / (0.62 * crowns)), side_mix);
 					}
 					raw_alb = mix(raw_alb, alb_s.rgb, side_w);
 					bh = mix(bh, alb_s.a, side_w);

@@ -19,6 +19,12 @@ extends Node3D
 ## drawn again only when the camera has moved on or what it holds has changed. The towns place their own trees
 ## (`add_placed`: in and between their fields, along their borders and waters, round their villas), with the same
 ## pictures and shadows.
+##
+## Within the built region (Italy: crates/mapmesh's built.rs, where everything on the land stands at one scale, K times
+## its size in life: P-62) a lattice of its own (FINE) holds the trees, each as large as its species stood, K times
+## over, on cells as much finer, so the woods close as they did; it shows only as the camera comes as much nearer
+## (its fade and reaches FINE_SCALE of the rest's). The other lattice leaves the region out; across its edge each
+## cell's own number picks one or the other.
 
 ## Map pixels between the lattice's cells, the cells a block's side, the blocks a side, and its layers (the second
 ## fills in on steep slopes: forest_place.gdshaderinc).
@@ -34,6 +40,22 @@ const NEAR := [1.5, 1.8]
 const NEAREST := [5.0, 7.0]
 ## Reference lattice tree size (world units, matching forest_place.gdshaderinc's LATTICE_REF) for CPU block LOD.
 const LATTICE_REF := 0.055
+## How much smaller the built region's trees are drawn than the rest's (forest_place.gdshaderinc's FINE_SCALE): its
+## lattice's spacing as much finer. Its trees show from FINE_FADE down (higher, a tree is a few pixels and the
+## canopy's texture draws the woods), out to FINE_NEAREST from the camera's focus at most, on FINE_BLOCKS blocks a side
+## (its cells being finer, more of them to reach as far).
+const FINE_SCALE := 0.33
+const FINE_FADE := [3.8, 5.5]
+const FINE_NEAREST := [3.2, 4.0]
+const FINE_BLOCKS := 19
+## How large a tree of the built region's lattice is reckoned for its level of detail, as a share of the rest's
+## (forest_place.gdshaderinc's FINE_LOD): larger than it is (FINE_SCALE), so its woods keep their closing trees as far
+## as a few pixels a tree.
+const FINE_LOD := 0.6
+## The built region's image: its side in texels and the longitudes and latitudes it spans.
+const REGION_PX := 512
+const REGION_LON := Vector2(6.0, 19.0)
+const REGION_LAT := Vector2(36.0, 47.0)
 ## How far ahead of the camera's focus the lattice's middle lies (camera heights, and at most in map pixels): a tilted
 ## view sees further beyond its focus than before it.
 const AHEAD := [0.25, 3.0]
@@ -46,23 +68,44 @@ const MASK_MOVE := 1.5
 ## What a mask's twin is drawn as (forest_mask.gdshader's `kind`).
 enum Mask { SOLID, GROUND, HOUSES, RIVER, WAYS }
 
-var _tree_mat := ShaderMaterial.new()
-var _shadow_mat := ShaderMaterial.new()
+## A lattice of trees about the camera: its blocks and their shadows, its bake, and where it stands now.
+class Lattice:
+	## The built region's own (FINE_SCALE), or the rest's.
+	var fine := false
+	var scale := 1.0
+	var tree_mat := ShaderMaterial.new()
+	var shadow_mat := ShaderMaterial.new()
+	var blocks: Array[MultiMeshInstance3D] = []
+	var shadow_blocks: Array[MultiMeshInstance3D] = []
+	var first_cell := Vector2i(-1000000000, 0)
+	## The cells' bake (forest_bake.gdshader), and how many frames more to draw it (twice after the mask changes: the
+	## viewports' order in a frame is not ours to set).
+	var bake_view := SubViewport.new()
+	var bake_mat := ShaderMaterial.new()
+	var bake_frames := 0
+	var shown := false
+
+	var spacing := 0.04
+	var side := 11
+	var fade := [7.0, 10.0]
+	var nearest := [5.0, 7.0]
+
+	## Its global shader parameters' names (forest_place.gdshaderinc's).
+	func global(name: String) -> String:
+		return name.replace("forest_", "forest_fine_") if fine else name
+
+
+var _lattices: Array[Lattice] = []
 var _placed_mat := ShaderMaterial.new()
 var _placed_shadow_mat := ShaderMaterial.new()
 var _mask_mats := {}
-var _blocks: Array[MultiMeshInstance3D] = []
-var _shadow_blocks: Array[MultiMeshInstance3D] = []
-var _first_cell := Vector2i(-1000000000, 0)
 var _mask_view := SubViewport.new()
 var _mask_cam := Camera3D.new()
 var _mask_at := Vector2(-1e9, -1e9)
 var _mask_dirty := true
-## The cells' bake (forest_bake.gdshader), and how many frames more to draw it (twice after the mask changes: the
-## viewports' order in a frame is not ours to set).
-var _bake_view := SubViewport.new()
-var _bake_mat := ShaderMaterial.new()
-var _bake_frames := 0
+## The built region (`REGION_PX` square over `_region_rect`, map pixels), as the CPU reads it.
+var _region: Image
+var _region_rect := Rect2()
 ## The bake's height scale (for forest_bake.gdshader).
 var _height_scale := 0.0
 var _cam: Camera3D
@@ -79,8 +122,22 @@ func setup(terrain: Terrain, map_size: Vector2, lat_top: float, cam: Camera3D) -
 	var winter := _texture("trees_winter.png")
 	var trees := load("res://map/forest_impostor.gdshader")
 	var shadows := load("res://map/forest_shadow.gdshader")
-	for m: ShaderMaterial in [_tree_mat, _placed_mat, _shadow_mat, _placed_shadow_mat]:
-		m.shader = trees if m == _tree_mat or m == _placed_mat else shadows
+	_region_setup(map_size, lat_top)
+	for fine in [false, true]:
+		var lattice := Lattice.new()
+		lattice.fine = fine
+		lattice.scale = FINE_SCALE if fine else 1.0
+		lattice.spacing = SPACING * lattice.scale
+		lattice.side = FINE_BLOCKS if fine else BLOCKS
+		lattice.fade = FINE_FADE if fine else FADE
+		lattice.nearest = FINE_NEAREST if fine else NEAREST
+		_lattices.append(lattice)
+	var mats: Array[ShaderMaterial] = [_placed_mat, _placed_shadow_mat]
+	for lattice in _lattices:
+		mats.append_array([lattice.tree_mat, lattice.shadow_mat])
+	for m: ShaderMaterial in mats:
+		var standing := m == _placed_mat or _lattices.any(func(l: Lattice): return l.tree_mat == m)
+		m.shader = trees if standing else shadows
 		m.set_shader_parameter("trees_albedo", albedo)
 		m.set_shader_parameter("trees_winter", winter)
 		m.set_shader_parameter("cover", terrain.material.get_shader_parameter("cover"))
@@ -92,20 +149,27 @@ func setup(terrain: Terrain, map_size: Vector2, lat_top: float, cam: Camera3D) -
 		m.set_shader_parameter("map_size", map_size)
 		m.set_shader_parameter("lat_top", lat_top)
 		m.set_shader_parameter("spacing", SPACING)
+		if standing:
+			m.set_shader_parameter("trees_normal", normal)
 		terrain.share_coast(m)
-	_bake_mat.shader = load("res://map/forest_bake.gdshader")
-	_bake_mat.set_shader_parameter("ground", terrain.material.get_shader_parameter("ground"))
-	for name in ["cover", "noise_map", "height_map", "relief_map", "relief_cell", "height_cell", "map_size", "lat_top", "spacing", "coast_map", "coast_size", "coast_zero", "coast_steps"]:
-		_bake_mat.set_shader_parameter(name, _tree_mat.get_shader_parameter(name))
-	for m: ShaderMaterial in [_tree_mat, _placed_mat]:
-		m.set_shader_parameter("trees_normal", normal)
+	for lattice in _lattices:
+		for m: ShaderMaterial in [lattice.tree_mat, lattice.shadow_mat, lattice.bake_mat]:
+			m.set_shader_parameter("fine", lattice.fine)
+		lattice.tree_mat.set_shader_parameter("spacing", lattice.spacing)
+		lattice.shadow_mat.set_shader_parameter("spacing", lattice.spacing)
+		lattice.bake_mat.shader = load("res://map/forest_bake.gdshader")
+		lattice.bake_mat.set_shader_parameter("ground", terrain.material.get_shader_parameter("ground"))
+		for name in ["cover", "noise_map", "height_map", "relief_map", "relief_cell", "height_cell", "map_size", "lat_top", "spacing", "coast_map", "coast_size", "coast_zero", "coast_steps"]:
+			lattice.bake_mat.set_shader_parameter(name, lattice.tree_mat.get_shader_parameter(name))
+		# The trees before the ground in the opaque pass: the terrain's costly pixels behind them are then never shaded.
+		lattice.tree_mat.render_priority = -1
+		# Over the rivers' water and the towns' ground, as the towns' shadows are (settlements.gd).
+		lattice.shadow_mat.render_priority = 7
+	# The towns' trees are the built region's: at its one scale, shown as its lattice's are.
 	for m: ShaderMaterial in [_placed_mat, _placed_shadow_mat]:
 		m.set_shader_parameter("placed", true)
-	# The trees before the ground in the opaque pass: the terrain's costly pixels behind them are then never shaded.
-	_tree_mat.render_priority = -1
+		m.set_shader_parameter("fine", true)
 	_placed_mat.render_priority = -1
-	# Over the rivers' water and the towns' ground, as the towns' shadows are (settlements.gd).
-	_shadow_mat.render_priority = 7
 	_placed_shadow_mat.render_priority = 7
 
 	var card := _quad(true)
@@ -117,20 +181,21 @@ func setup(terrain: Terrain, map_size: Vector2, lat_top: float, cam: Camera3D) -
 		identity[i * 12] = 1.0
 		identity[i * 12 + 5] = 1.0
 		identity[i * 12 + 10] = 1.0
-	for b in BLOCKS * BLOCKS:
-		for kind in 2:
-			var mm := MultiMesh.new()
-			mm.transform_format = MultiMesh.TRANSFORM_3D
-			mm.mesh = card if kind == 0 else flat
-			# The shadows only of the first layer's trees: the second's stand on steep slopes, among the first's shade.
-			mm.instance_count = count if kind == 0 else BLOCK * BLOCK
-			mm.buffer = identity if kind == 0 else identity.slice(0, BLOCK * BLOCK * 12)
-			var instance := MultiMeshInstance3D.new()
-			instance.multimesh = mm
-			instance.material_override = _tree_mat if kind == 0 else _shadow_mat
-			instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-			add_child(instance)
-			(_blocks if kind == 0 else _shadow_blocks).append(instance)
+	for lattice in _lattices:
+		for b in lattice.side * lattice.side:
+			for kind in 2:
+				var mm := MultiMesh.new()
+				mm.transform_format = MultiMesh.TRANSFORM_3D
+				mm.mesh = card if kind == 0 else flat
+				# The shadows only of the first layer's trees: the second's stand on steep slopes, among the first's shade.
+				mm.instance_count = count if kind == 0 else BLOCK * BLOCK
+				mm.buffer = identity if kind == 0 else identity.slice(0, BLOCK * BLOCK * 12)
+				var instance := MultiMeshInstance3D.new()
+				instance.multimesh = mm
+				instance.material_override = lattice.tree_mat if kind == 0 else lattice.shadow_mat
+				instance.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				add_child(instance)
+				(lattice.blocks if kind == 0 else lattice.shadow_blocks).append(instance)
 
 	# The mask: drawn from straight above over MASK_SIZE about the camera, red where no tree may stand.
 	_mask_view.size = Vector2i(MASK_PX, MASK_PX)
@@ -152,20 +217,22 @@ func setup(terrain: Terrain, map_size: Vector2, lat_top: float, cam: Camera3D) -
 	_mask_view.add_child(_mask_cam)
 	add_child(_mask_view)
 	RenderingServer.global_shader_parameter_set("forest_mask", _mask_view.get_texture())
-	# The cells' bake: one texel a cell, the second layer below the first, in floats.
-	var cells := BLOCK * BLOCKS
-	_bake_view.size = Vector2i(cells, cells * LAYERS)
-	_bake_view.use_hdr_2d = true
-	_bake_view.transparent_bg = true
-	_bake_view.disable_3d = true
-	_bake_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
-	_bake_view.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
-	var sheet := ColorRect.new()
-	sheet.size = Vector2(_bake_view.size)
-	sheet.material = _bake_mat
-	_bake_view.add_child(sheet)
-	add_child(_bake_view)
-	RenderingServer.global_shader_parameter_set("forest_trees", _bake_view.get_texture())
+	# Each lattice's cells' bake: one texel a cell, the second layer below the first, in floats.
+	for lattice in _lattices:
+		var cells := BLOCK * lattice.side
+		var view := lattice.bake_view
+		view.size = Vector2i(cells, cells * LAYERS)
+		view.use_hdr_2d = true
+		view.transparent_bg = true
+		view.disable_3d = true
+		view.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		view.canvas_item_default_texture_filter = Viewport.DEFAULT_CANVAS_ITEM_TEXTURE_FILTER_NEAREST
+		var sheet := ColorRect.new()
+		sheet.size = Vector2(view.size)
+		sheet.material = lattice.bake_mat
+		view.add_child(sheet)
+		add_child(view)
+		RenderingServer.global_shader_parameter_set(lattice.global("forest_trees"), view.get_texture())
 	cam.cull_mask &= ~(1 << (MASK_LAYER - 1))
 	var mask_shader := load("res://map/forest_mask.gdshader")
 	for kind in Mask.values():
@@ -173,6 +240,27 @@ func setup(terrain: Terrain, map_size: Vector2, lat_top: float, cam: Camera3D) -
 		m.shader = mask_shader
 		m.set_shader_parameter("kind", kind)
 		_mask_mats[kind] = m
+
+
+## The built region (crates/mapmesh's built.rs, through the bridge), for the shaders (`built_region`, `built_rect`)
+## and the lattices' blocks.
+func _region_setup(map_size: Vector2, lat_top: float) -> void:
+	var miller := func(lat: float) -> float: return 1.25 * log(tan(PI / 4.0 + 0.4 * deg_to_rad(lat)))
+	var scale := map_size.x / TAU
+	var corner := Vector2((REGION_LON.x + 180.0) / 360.0 * map_size.x, (miller.call(lat_top) - miller.call(REGION_LAT.y)) * scale)
+	var far := Vector2((REGION_LON.y + 180.0) / 360.0 * map_size.x, (miller.call(lat_top) - miller.call(REGION_LAT.x)) * scale)
+	_region_rect = Rect2(corner, far - corner)
+	_region = Image.create_from_data(REGION_PX, REGION_PX, false, Image.FORMAT_L8, MapMeshes.built_region(REGION_PX, _region_rect, map_size.x))
+	RenderingServer.global_shader_parameter_set("built_region", ImageTexture.create_from_image(_region))
+	RenderingServer.global_shader_parameter_set("built_rect", Vector4(corner.x, corner.y, _region_rect.size.x, _region_rect.size.y))
+
+
+## How much the built region holds at `p` (map pixels), as the shaders read it (nearest texel).
+func _built(p: Vector2) -> float:
+	if not _region_rect.has_point(p):
+		return 0.0
+	var uv := (p - _region_rect.position) / _region_rect.size
+	return _region.get_pixel(clampi(int(uv.x * REGION_PX), 0, REGION_PX - 1), clampi(int(uv.y * REGION_PX), 0, REGION_PX - 1)).r
 
 
 ## The rivers' widths as their strips are drawn with `rivers` (world_map.gd's river material), for their twins.
@@ -249,42 +337,79 @@ func add_placed(parent: Node3D, trees: PackedFloat32Array) -> void:
 
 ## The ground's raise (world units a metre), as the terrain's.
 func set_height_scale(scale: float) -> void:
-	if _bake_mat.get_shader_parameter("height_scale") != scale:
-		_bake_frames = 2
-		_first_cell = Vector2i(-1000000000, 0)
 	_height_scale = scale
-	for m: ShaderMaterial in [_tree_mat, _shadow_mat, _placed_mat, _placed_shadow_mat, _bake_mat]:
+	for m: ShaderMaterial in [_placed_mat, _placed_shadow_mat]:
 		m.set_shader_parameter("height_scale", scale)
+	for lattice in _lattices:
+		if lattice.bake_mat.get_shader_parameter("height_scale") != scale:
+			lattice.bake_frames = 2
+			lattice.first_cell = Vector2i(-1000000000, 0)
+		for m: ShaderMaterial in [lattice.tree_mat, lattice.shadow_mat, lattice.bake_mat]:
+			m.set_shader_parameter("height_scale", scale)
 
 
 ## Follows the camera (its focus, how high it is over its ground there, `ground`, and the way it looks): the trees
 ## shown as it is low, about a point a little ahead of its focus; the lattice and the mask moved with it.
 func update(focus: Vector2, height: float, ground: float, forward: Vector2, terrain_mode: bool) -> void:
-	var fade := 1.0 - smoothstep(FADE[0], FADE[1], height)
-	var shown := terrain_mode and fade > 0.0
-	if shown != _shown:
-		_shown = shown
-		visible = shown
-	RenderingServer.global_shader_parameter_set("forest_fade", fade if shown else 0.0)
-	if not shown:
+	var any_shown := false
+	for lattice in _lattices:
+		any_shown = _update_lattice(lattice, focus, height, ground, forward, terrain_mode) or any_shown
+	if any_shown != _shown:
+		_shown = any_shown
+		visible = any_shown
+	if not any_shown:
 		return
 	focus += forward.normalized() * minf(AHEAD[0] * height, AHEAD[1]) if forward.length() > 1e-4 else Vector2.ZERO
-	var r0 := minf(NEAR[0] * height + 1.5, NEAREST[0])
-	var r1 := minf(NEAR[1] * height + 2.5, NEAREST[1])
-	RenderingServer.global_shader_parameter_set("forest_near", Vector4(focus.x, focus.y, r0, r1))
+	if _mask_dirty or focus.distance_to(_mask_at) > MASK_MOVE:
+		_mask_dirty = false
+		# On the mask's texel grid, so what it holds doesn't shimmer as it moves.
+		var texel := MASK_SIZE / MASK_PX
+		_mask_at = (focus / texel).round() * texel
+		_mask_cam.position = Vector3(_mask_at.x, 1000.0, _mask_at.y)
+		var corner := _mask_at - Vector2.ONE * MASK_SIZE / 2.0
+		RenderingServer.global_shader_parameter_set("forest_mask_rect", Vector4(corner.x, corner.y, MASK_SIZE, 1.0 / MASK_SIZE))
+		_mask_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+		for lattice in _lattices:
+			lattice.bake_frames = 2
+	for lattice in _lattices:
+		if lattice.bake_frames > 0:
+			lattice.bake_frames -= 1
+			lattice.bake_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+
+## One lattice following the camera (`update`); whether its trees show. A block wholly within the built region is left
+## out of the rest's lattice, one wholly outside it out of the region's.
+func _update_lattice(lattice: Lattice, focus: Vector2, height: float, ground: float, forward: Vector2, terrain_mode: bool) -> bool:
+	var q := lattice.scale
+	var fade := 1.0 - smoothstep(lattice.fade[0], lattice.fade[1], height)
+	var shown := terrain_mode and fade > 0.0
+	RenderingServer.global_shader_parameter_set(lattice.global("forest_fade"), fade if shown else 0.0)
+	if shown != lattice.shown:
+		lattice.shown = shown
+		for list in [lattice.blocks, lattice.shadow_blocks]:
+			for b: MultiMeshInstance3D in list:
+				b.visible = shown
+	if not shown:
+		return false
+	var spacing := lattice.spacing
+	focus += forward.normalized() * minf(AHEAD[0] * height, AHEAD[1] * q) if forward.length() > 1e-4 else Vector2.ZERO
+	var r0 := minf(NEAR[0] * height + 1.5 * q, lattice.nearest[0])
+	var r1 := minf(NEAR[1] * height + 2.5 * q, lattice.nearest[1])
+	RenderingServer.global_shader_parameter_set(lattice.global("forest_near"), Vector4(focus.x, focus.y, r0, r1))
 	RenderingServer.global_shader_parameter_set("forest_ground", ground)
 	# Whole blocks at a time, the focus in the middle block, so the cells are baked again only every BLOCK cells.
-	var first := (Vector2i(floori(focus.x / SPACING / BLOCK), floori(focus.y / SPACING / BLOCK)) - Vector2i.ONE * (BLOCKS / 2)) * BLOCK
-	var span := BLOCK * SPACING
-	if first != _first_cell:
-		_first_cell = first
-		_bake_frames = maxi(_bake_frames, 1)
-		RenderingServer.global_shader_parameter_set("forest_lattice", Vector4(first.x, first.y, BLOCK * BLOCKS, 0.0))
-		for b in _blocks.size():
-			var cell := first + Vector2i(b % BLOCKS, b / BLOCKS) * BLOCK
-			var at := Vector3(cell.x * SPACING, -1.0, cell.y * SPACING)
+	var blocks := lattice.side
+	var first := (Vector2i(floori(focus.x / spacing / BLOCK), floori(focus.y / spacing / BLOCK)) - Vector2i.ONE * (blocks / 2)) * BLOCK
+	var span := BLOCK * spacing
+	if first != lattice.first_cell:
+		lattice.first_cell = first
+		lattice.bake_frames = maxi(lattice.bake_frames, 1)
+		RenderingServer.global_shader_parameter_set(lattice.global("forest_lattice"), Vector4(first.x, first.y, BLOCK * blocks, 0.0))
+		for b in lattice.blocks.size():
+			var cell := first + Vector2i(b % blocks, b / blocks) * BLOCK
+			var at := Vector3(cell.x * spacing, -1.0, cell.y * spacing)
 			var aabb := AABB(at - Vector3(0.3, 0.0, 0.3), Vector3(span + 0.6, 40.0, span + 0.6))
-			for list in [_blocks, _shadow_blocks]:
+			for list in [lattice.blocks, lattice.shadow_blocks]:
 				list[b].set_instance_shader_parameter("block_cell", Vector2(cell))
 				list[b].custom_aabb = aabb
 	# A block wholly beyond where the trees are gone is not drawn at all, and mid/far blocks step down through the
@@ -299,57 +424,49 @@ func update(focus: Vector2, height: float, ground: float, forward: Vector2, terr
 	var quarter_layer := full_layer / 4
 	var half_layer := quarter_layer * 2
 	var three_quarter_layer := quarter_layer * 3
-	for b in _blocks.size():
-		var cell := first + Vector2i(b % BLOCKS, b / BLOCKS) * BLOCK
-		var low := Vector2(cell) * SPACING
+	for b in lattice.blocks.size():
+		var cell := first + Vector2i(b % blocks, b / blocks) * BLOCK
+		var low := Vector2(cell) * spacing
 		var high := low + Vector2(span, span)
 		var nearest := focus.clamp(low, high)
 		var d := nearest.distance_to(focus)
 		var vis := d < r1
+		if vis:
+			# Within the region or wholly outside it, by its corners and middle.
+			var built := [_built(low), _built(high), _built(Vector2(low.x, high.y)), _built(Vector2(high.x, low.y)), _built(0.5 * (low + high))]
+			vis = built.any(func(x: float): return x > 0.0) if lattice.fine else built.any(func(x: float): return x < 1.0)
 		var shadow_count := -1
 		if vis:
 			var near_cam := Vector2(eye.x, eye.z).clamp(low, high)
 			var cam_dist := maxf(Vector3(near_cam.x - eye.x, ground - eye.y, near_cam.y - eye.z).length(), 0.01)
-			var max_px := LATTICE_REF * pixels / cam_dist
+			var max_px := LATTICE_REF * (FINE_LOD if lattice.fine else 1.0) * pixels / cam_dist
 			if max_px < 5.8:
 				vis = false
 			elif max_px < 6.8:
-				_blocks[b].multimesh.visible_instance_count = quarter_layer
+				lattice.blocks[b].multimesh.visible_instance_count = quarter_layer
 				shadow_count = quarter_layer
 			elif max_px < 8.8:
-				_blocks[b].multimesh.visible_instance_count = half_layer
+				lattice.blocks[b].multimesh.visible_instance_count = half_layer
 				shadow_count = half_layer
 			elif max_px < 11.3:
-				_blocks[b].multimesh.visible_instance_count = three_quarter_layer
+				lattice.blocks[b].multimesh.visible_instance_count = three_quarter_layer
 				shadow_count = three_quarter_layer
 			elif max_px < 16.2:
-				_blocks[b].multimesh.visible_instance_count = full_layer
+				lattice.blocks[b].multimesh.visible_instance_count = full_layer
 			elif max_px < 18.7:
-				_blocks[b].multimesh.visible_instance_count = full_layer + quarter_layer
+				lattice.blocks[b].multimesh.visible_instance_count = full_layer + quarter_layer
 			elif max_px < 21.2:
-				_blocks[b].multimesh.visible_instance_count = full_layer + half_layer
+				lattice.blocks[b].multimesh.visible_instance_count = full_layer + half_layer
 			elif max_px < 23.7:
-				_blocks[b].multimesh.visible_instance_count = full_layer + three_quarter_layer
+				lattice.blocks[b].multimesh.visible_instance_count = full_layer + three_quarter_layer
 			else:
-				_blocks[b].multimesh.visible_instance_count = -1
-		_blocks[b].visible = vis
+				lattice.blocks[b].multimesh.visible_instance_count = -1
+		lattice.blocks[b].visible = vis
 		# The shadows only nearer (forest_shadow.gdshader fades them out by 0.55 r1).
-		_shadow_blocks[b].visible = vis and d < 0.56 * r1
-		if _shadow_blocks[b].visible:
-			_shadow_blocks[b].multimesh.visible_instance_count = shadow_count
-	if _mask_dirty or focus.distance_to(_mask_at) > MASK_MOVE:
-		_mask_dirty = false
-		# On the mask's texel grid, so what it holds doesn't shimmer as it moves.
-		var texel := MASK_SIZE / MASK_PX
-		_mask_at = (focus / texel).round() * texel
-		_mask_cam.position = Vector3(_mask_at.x, 1000.0, _mask_at.y)
-		var corner := _mask_at - Vector2.ONE * MASK_SIZE / 2.0
-		RenderingServer.global_shader_parameter_set("forest_mask_rect", Vector4(corner.x, corner.y, MASK_SIZE, 1.0 / MASK_SIZE))
-		_mask_view.render_target_update_mode = SubViewport.UPDATE_ONCE
-		_bake_frames = 2
-	if _bake_frames > 0:
-		_bake_frames -= 1
-		_bake_view.render_target_update_mode = SubViewport.UPDATE_ONCE
+		lattice.shadow_blocks[b].visible = vis and d < 0.56 * r1
+		if lattice.shadow_blocks[b].visible:
+			lattice.shadow_blocks[b].multimesh.visible_instance_count = shadow_count
+	return true
 
 
 ## A tree's card (standing, facing the camera: forest_impostor.gdshader turns it) or its shadow's (lying flat).

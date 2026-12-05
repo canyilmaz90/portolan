@@ -8,8 +8,13 @@ extends Camera3D
 ## finds the ground it sees on the relief rather than at sea level.
 
 ## The lowest the camera comes (the user, 16 November: "Can we add more zoom, at least twice?", then "Let's try
-## more, like 1.75 -> 1.00").
-const MIN_HEIGHT := 1.0
+## more, like 1.75 -> 1.00"; 5 December, with the towns at one scale, K = 5: "Try 2-3x more zoom": some 1.2 km over
+## the ground).
+const MIN_HEIGHT := 0.35
+## The near plane, as a share of the camera's height, within NEAR_PLANE (world units): close enough that a low view's
+## nearest ground is drawn, far enough that the depth keeps its precision.
+const NEAR_SHARE := 0.07
+const NEAR_PLANE := Vector2(0.02, 0.07)
 const MAX_HEIGHT := 6500.0
 ## The tilt (degrees below the horizon) at the lowest height and from TILT_HEIGHT up.
 const NEAR_PITCH := 52.0
@@ -311,3 +316,4 @@ func _apply() -> void:
 		_ground = maxf(_ground_near(focus), highest) * height_scale
 	position = Vector3(focus.x + sin(yaw) * back, _ground + height, focus.y + cos(yaw) * back)
 	rotation = Vector3(-pitch, yaw, 0.0)
+	near = clampf(NEAR_SHARE * height, NEAR_PLANE.x, NEAR_PLANE.y)

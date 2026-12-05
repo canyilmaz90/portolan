@@ -1394,6 +1394,26 @@ impl MapMeshes {
         PackedByteArray::from(portolan_mapmesh::tiling_noise(size.max(1) as usize, seed as u32).as_slice())
     }
 
+    /// The built region (crates/mapmesh's built.rs: Italy, where everything on the land stands at one scale, P-62): a
+    /// `size` x `size` L8 image of how much it holds (0 to 255, soft at its edge) over `rect` (x, y of its corner and its
+    /// width and height, in map pixels of a map `map_width` across).
+    #[func]
+    fn built_region(size: i32, rect: Rect2, map_width: f32) -> PackedByteArray {
+        let size = size.max(1) as usize;
+        let mut out = Vec::with_capacity(size * size);
+        for j in 0..size {
+            for i in 0..size {
+                let p = [
+                    rect.position.x + (i as f32 + 0.5) / size as f32 * rect.size.x,
+                    rect.position.y + (j as f32 + 0.5) / size as f32 * rect.size.y,
+                ];
+                let (lat, lon) = portolan_mapmesh::miller_lat_lon(map_width as usize, p);
+                out.push((portolan_mapmesh::built_share(lon, lat) * 255.0).round() as u8);
+            }
+        }
+        PackedByteArray::from(out.as_slice())
+    }
+
     /// One dictionary per tile and kind of mesh, the borders between counties smoothed (smooth_borders): {tile, kind
     /// ("fills", "lakes", "lines" or "bands"), positions, custom (per vertex: 1 float for fills, none for lakes, 4 for
     /// lines and for bands: bands.rs), indices}. Empty if the file can't be read.

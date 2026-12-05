@@ -107,9 +107,11 @@ const LEAD_GREY: Rgb = [0.33, 0.29, 0.24];
 /// coefficient by its real size ... Make the scaling by length only, then calculate the others by that"): its walls'
 /// circuit, its streets and lanes, its houses and lots, its squares, its great buildings, its walls, towers, gates
 /// and bridges, and all their heights, each drawn `K` times as long as it stood. Areas follow as K squared and
-/// volumes as K cubed; nothing has a factor of its own. At 2.5 every town keeps the size its walls had
-/// (`sizes::DRAWN`, as the towns laid from their surveys are) and only what is inside them changes.
-pub const K: f32 = 2.5;
+/// volumes as K cubed; nothing has a factor of its own. Its walls are drawn at it too (`sizes::DRAWN`, as the towns
+/// laid from their surveys are), and so is everything else on the land of the built region (`built`: its fields,
+/// trees, roads' and rivers' widths), while the land and the distances between towns stay true (the user, 5
+/// December: "Try k=5 and apply this scale to everything ... inside the region").
+pub const K: f32 = 5.0;
 /// True metres a unit of the towns' layout spans where the builders' numbers were set: Tuscany (43.5 degrees north),
 /// on the 8,192-pixel map at the bridge's CITY_SCALE of 0.37 (40,075 km / 8,192 x cos 43.5 x 0.37). Across Italy (37
 /// to 46.5 north) a unit spans 1,250 to 1,445 metres, so what is built at the town's own measure stands within some
@@ -132,11 +134,34 @@ pub(crate) const WALLED_HIGH: f32 = FINE;
 pub(crate) const fn life(metres: f32) -> f32 {
     metres / MEASURE
 }
-/// How big a tree stands by the finer houses (in a court, a garden, a churchyard, a villa's grounds), as its common
-/// size: at the one scale as the houses (`K`), a common tree's crown some 12 metres across in life (a tree's picture
-/// is `TREE_SIZE` across at size 1, and a town's trees are drawn at some 0.55 to 0.85 of that before this). It was
-/// 0.5, a crown of some 30 to 40 metres in life, while the houses were drawn twice as large as the walls.
+/// How big a tree stands by the finer houses (in a court, a garden, a churchyard, a villa's grounds), in its
+/// fields and woods: at the one scale as the houses (`K`), a common tree's picture some 12 metres across in life (a
+/// tree's picture is `TREE_SIZE` across at size 1, and the builders draw a tree at some 0.55 to 0.85 of that before
+/// this), each species then as large as its own (`crown_metres`).
 const TREE_FINE: f32 = 12.0 * K / UNIT_METRES / TREE_SIZE / 0.7;
+
+/// How large a tree of `kind` stands in life, its picture's side in metres (P-62: the crown across, or the height of
+/// a narrow tree, whose picture is as tall as it is): an oak, a chestnut or a walnut some 12 to 15 metres across, a
+/// beech alike, a stone pine's umbrella 10 to 14, a holm oak 8 to 12, an olive 5 to 8 (Tuscany's old olives, kept
+/// low for picking), a pollard (the piantata's maples and elms, lopped every few years) some 6 to 9, a cypress and a
+/// Lombardy poplar narrow and 15 to 20 high, spruce and fir 8 to 10 across their skirts, a shrub 3 to 4. (Crown
+/// widths of grown trees after Pretzsch et al., "Crown size and growing space requirement of common tree species in
+/// urban centres, parks, and forests", Urban Forestry & Urban Greening 14, 2015.)
+pub(crate) fn crown_metres(kind: u32) -> f32 {
+    match kind {
+        TREE_OAK | TREE_BEECH => 13.0,
+        TREE_WALNUT => 12.0,
+        TREE_PINE => 12.0,
+        TREE_HOLM_OAK => 10.0,
+        TREE_OLIVE => 6.5,
+        TREE_POLLARD => 7.5,
+        TREE_CYPRESS => 15.0,
+        TREE_POPLAR => 17.0,
+        TREE_SPRUCE => 10.0,
+        TREE_SHRUB => 3.5,
+        _ => 12.0,
+    }
+}
 
 /// A town to build: its seat (map pixels), its county's number, its size as it stood in 1490 (`sizes`), its seed and
 /// its walls as the evidence gives them (0 none, 1 a town's, 2 and up stone); the network's roads that leave it (`crate::roads`), and the stretches
@@ -213,7 +238,7 @@ pub(crate) fn town_half(walled: f32) -> f32 {
 }
 
 /// Latitude and longitude in degrees at map pixel `r` of a map `width` pixels across (Miller's projection).
-pub(crate) fn miller_lat_lon(width: usize, r: [f32; 2]) -> (f32, f32) {
+pub fn miller_lat_lon(width: usize, r: [f32; 2]) -> (f32, f32) {
     let top = 1.25 * (PI / 4.0 + 0.4 * 84f32.to_radians()).tan().ln();
     let y = top - r[1] / (width as f32 / TAU);
     let lat = (2.5 * (0.8 * y).exp().atan() - 0.625 * PI).to_degrees();
@@ -233,15 +258,23 @@ pub(crate) struct Way {
 /// agrarian landscape): the strada maestra (the great road between great cities, the Roman consular roads still in
 /// use), the strada (a town's road to the next), the via vicinale (the villages' lanes, kept by their neighbours), the
 /// carraia (a cart track to a farm or across the fields) and the sentiero (a footpath to a house). Their half widths
-/// in the layout's units (one some 340 metres of the towns' measure; drawn two to three times their true width so
-/// they read on the map: about 23, 16, 9.5, 5.4 and 3 metres across against the true 6 to 8, 4 to 5, 3, 2.4 and 1,
-/// the ratios of the Roman and communal road classes).
+/// in the layout's units, at the one scale (`K` times their true width, P-62): `WIDE_METRES` across in life, the
+/// Roman consular roads' 6 to 10 metres between their kerbs and the communal roads of 3 to 5 (the classes after
+/// Szabo, "Comuni e politica stradale in Toscana e in Italia nel Medioevo", 1992; the statutes' own widths in
+/// braccia are still to be checked against it), a cart track some 2 and a footpath one.
 pub(crate) const MAESTRA: u8 = 0;
 pub(crate) const STRADA: u8 = 1;
 pub(crate) const VICINALE: u8 = 2;
 pub(crate) const CARRAIA: u8 = 3;
 pub(crate) const SENTIERO: u8 = 4;
-pub(crate) const HALF_WIDE: [f32; 5] = [0.034, 0.024, 0.014, 0.008, 0.0045];
+pub(crate) const WIDE_METRES: [f32; 5] = [8.0, 4.0, 2.8, 2.0, 1.0];
+pub(crate) const HALF_WIDE: [f32; 5] = [
+    0.5 * WIDE_METRES[0] * K / UNIT_METRES,
+    0.5 * WIDE_METRES[1] * K / UNIT_METRES,
+    0.5 * WIDE_METRES[2] * K / UNIT_METRES,
+    0.5 * WIDE_METRES[3] * K / UNIT_METRES,
+    0.5 * WIDE_METRES[4] * K / UNIT_METRES,
+];
 
 /// A stretch of the network's roads as it is drawn (map pixels), with its rank: what a town sees of the roads about
 /// it that don't leave it.
@@ -5443,7 +5476,11 @@ fn finish_all(
     let trees = trees
         .into_iter()
         .filter(|t| ground.shore(t.at) > 0.02 && !ground.river(t.at))
-        .map(|t| Tree { at: ground.real(t.at), size: t.size * TREE_SIZE * ground.scale, ..t })
+        .map(|t| Tree {
+            at: ground.real(t.at),
+            size: t.size * TREE_SIZE * ground.scale * crown_metres(t.kind) / 12.0,
+            ..t
+        })
         .collect();
     City { standing, near, far, ground: soil, trees, roads, terraced: false }
 }

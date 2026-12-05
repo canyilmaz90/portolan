@@ -31,6 +31,14 @@ global uniform vec4 forest_mask_rect;
 // the camera rises (1 low, 0 high: the canopy's texture alone draws the woods from afar).
 global uniform vec4 forest_near;
 global uniform float forest_fade;
+// The same for the built region's own lattice (`fine`).
+global uniform vec4 forest_fine_near;
+global uniform float forest_fine_fade;
+// The built region (Italy: crates/mapmesh's built.rs, settlements.gd's ITALY), where everything on the land stands at
+// one scale, K times its size in life (P-62): how much it holds (0 to 1, soft at its edge) over built_rect (x, z of
+// its corner, its size in map pixels).
+global uniform sampler2D built_region : filter_linear, repeat_disable;
+global uniform vec4 built_rect;
 // The ground's height (world units) under the camera's focus: how far a tree is from the camera, before its own
 // ground is read.
 global uniform float forest_ground;
@@ -42,6 +50,16 @@ uniform float spacing = 0.040;
 const float LATTICE_SCALE = 0.45;
 // Reference size (world units) of a lattice tree for screen-pixel fade & LOD (shared with forest.gd & terrain.gdshader).
 const float LATTICE_REF = 0.055;
+// The built region's lattice (P-62, forest.gd's FINE): its trees each as large as the species stands in life, K times
+// over (crates/mapmesh's city::K and crown_metres), on cells as much finer as its trees are smaller (FINE_SCALE), so
+// that the woods close as they did and the open land's trees cover as much of it; only within the built region, as
+// the rest of the lattice only outside it.
+uniform bool fine = false;
+const float K = 5.0;
+const float FINE_SCALE = 0.33;
+// How large a tree of the built region's lattice is reckoned for its level of detail (forest.gd's FINE_LOD): larger
+// than it is, so its woods keep their closing trees as far as a few pixels a tree.
+const float FINE_LOD = 0.6;
 // The trees the towns place (each instance its own), rather than the lattice's.
 uniform bool placed = false;
 // What each cell of the lattice holds (forest_bake.gdshader, lattice_cell's), from its first cell (forest_lattice.xy)
@@ -49,8 +67,10 @@ uniform bool placed = false;
 // (Not in the bake itself, which draws it: FOREST_BAKE.)
 #ifndef FOREST_BAKE
 global uniform sampler2D forest_trees : filter_nearest, repeat_disable;
+global uniform sampler2D forest_fine_trees : filter_nearest, repeat_disable;
 #endif
 global uniform vec4 forest_lattice;
+global uniform vec4 forest_fine_lattice;
 
 const int BLOCK = 32;
 const int HALF_BLOCK = BLOCK / 2;
@@ -115,9 +135,37 @@ vec4 cell_hash(ivec2 c, uint salt) {
 	return vec4(v >> 8u) / 16777216.0;
 }
 
+// About the camera, where this lattice's trees stand (forest_near's, or forest_fine_near's).
+vec4 lattice_near() {
+	return fine ? forest_fine_near : forest_near;
+}
+
 // How much of the trees show at a point: about the camera, as it is low.
 float trees_shown(vec2 xz) {
-	return forest_fade * (1.0 - smoothstep(forest_near.z, forest_near.w, length(xz - forest_near.xy)));
+	vec4 near = lattice_near();
+	return (fine ? forest_fine_fade : forest_fade) * (1.0 - smoothstep(near.z, near.w, length(xz - near.xy)));
+}
+
+// How much the built region holds at a point (0 to 1).
+float built_share(vec2 xz) {
+	vec2 uv = (xz - built_rect.xy) / built_rect.zw;
+	if (any(lessThan(uv, vec2(0.0))) || any(greaterThan(uv, vec2(1.0)))) {
+		return 0.0;
+	}
+	return textureLod(built_region, uv, 0.0).r;
+}
+
+// A tree's picture across in life (metres; crates/mapmesh's crown_metres): the crown across, or a narrow tree's height.
+float crown_metres(float species) {
+	if (species == OAK || species == BEECH) return 13.0;
+	if (species == WALNUT || species == PINE || species == LARCH) return 12.0;
+	if (species == HOLM_OAK || species == BIRCH || species == SPRUCE || species == ALEPPO) return 10.0;
+	if (species == OLIVE) return 6.5;
+	if (species == POLLARD) return 7.5;
+	if (species == CYPRESS) return 15.0;
+	if (species == POPLAR) return 17.0;
+	if (species == SHRUB) return 3.5;
+	return 12.0;
 }
 
 // How many screen pixels a tree `ref_size` world units across would span at a point, seen from `eye` (`pixels`: the
@@ -319,6 +367,12 @@ vec4 lattice_cell(ivec2 cell, int layer) {
 	vec4 r = cell_hash(cell, uint(layer) + 1u);
 	vec4 r2 = cell_hash(cell, uint(layer) + 11u);
 	vec2 xz = cell_place(cell, layer);
+	// Within the built region its own lattice's, without the rest's: across its edge, a cell's own number picks.
+	float built = built_share(xz);
+	float pick = cell_hash(cell, uint(layer) + 21u).x;
+	if (fine ? built <= pick : built > pick) {
+		return none;
+	}
 	// The ground's slope as the relief stands it (world units a map pixel): how much more surface a cell holds.
 	float e = 0.35;
 	float h0 = relief_height(xz);
@@ -419,11 +473,17 @@ vec4 lattice_cell(ivec2 cell, int layer) {
 		species = open_species(biome, lat, lon, metres, edge, r2, wet, coastal);
 		size = (0.065 + 0.05 * r2.y) * LATTICE_SCALE;
 	}
-	if (species == SHRUB) {
+	if (fine) {
+		// As large as its species stands in life, K times over, a little more or less as the old sizes went (their
+		// mean some 0.125 in a wood, 0.09 in the open: LATTICE_SCALE's units).
+		float metres_a_px = 40075000.0 / map_size.x * cos(radians(lat));
+		size *= crown_metres(species) * K / metres_a_px / (LATTICE_SCALE * (layer == 1 || wood >= open_land ? 0.125 : 0.09));
+	} else if (species == SHRUB) {
 		size *= 0.7;
 	} else if (species == OLIVE) {
 		size *= 0.78;
-	} else if (species == PINE || species == ALEPPO) {
+	}
+	if (species == PINE || species == ALEPPO) {
 		// (Their pictures' crowns are open and small in their frames: drawn a little larger, so a pine wood closes
 		// as a pine wood does.)
 		// (Deep in, a pine wood's crowns close a little more, as stone and maritime pines' umbrellas do from above.)
@@ -453,12 +513,13 @@ Tree lattice_tree(int id, vec2 block_cell, vec3 eye, float pixels, float least) 
 	int idx = k - sub * QUARTER_BLOCK;
 	ivec2 off = ivec2((sub == 1 || sub == 2) ? 1 : 0, (sub == 1 || sub == 3) ? 1 : 0);
 	ivec2 cell = ivec2(block_cell) + ivec2((idx % HALF_BLOCK) * 2, (idx / HALF_BLOCK) * 2) + off;
-	int side = int(forest_lattice.z);
-	ivec2 at = cell - ivec2(forest_lattice.xy) + ivec2(0, layer * side);
+	vec4 lattice = fine ? forest_fine_lattice : forest_lattice;
+	int side = int(lattice.z);
+	ivec2 at = cell - ivec2(lattice.xy) + ivec2(0, layer * side);
 	if (at.x < 0 || at.y < 0 || at.x >= side || at.y >= 2 * side) {
 		return t;
 	}
-	vec4 d = texelFetch(forest_trees, at, 0);
+	vec4 d = fine ? texelFetch(forest_fine_trees, at, 0) : texelFetch(forest_trees, at, 0);
 	if (d.r <= 0.0) {
 		return t;
 	}
@@ -466,7 +527,7 @@ Tree lattice_tree(int id, vec2 block_cell, vec3 eye, float pixels, float least) 
 	vec4 r2 = cell_hash(cell, uint(layer) + 11u);
 	t.yaw = r2.z * TAU;
 	t.tint = d.a;
-	float px = tree_pixels(t.xz, eye, pixels, LATTICE_REF);
+	float px = tree_pixels(t.xz, eye, pixels, fine ? LATTICE_REF * FINE_LOD : LATTICE_REF);
 	float f1 = smoothstep(7.0, 9.5, px);
 	float f2 = smoothstep(9.0, 11.8, px);
 	float f3 = smoothstep(11.5, 14.5, px);

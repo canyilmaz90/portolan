@@ -38,11 +38,11 @@ const CHANNEL: f32 = 1.2;
 const QUARTER: f32 = 1.8;
 const QUARTER_DEEP: f32 = 1.15;
 const QUAYSIDE: f32 = 0.35;
-/// How large its ships and boats are drawn beside its finer houses (P-60), against the old measure.
-const SHIPS: f32 = 0.42;
-/// How fine its houses are drawn against its own measure: Venice keeps the measure it was approved at (P-60) and
-/// stays out of the inland towns' one scale (`city::K`, P-62's trial), its islands and canals traced at their own.
-const FINE: f32 = 0.3;
+// How large its ships and boats are drawn, against the old measure, and how fine its houses against its own: at the
+// one scale of every town (`city::K`, P-62), as the ports' (`harbour::SHIPS`) and the inland towns' (`city::FINE`).
+// (Its islands and canals keep the size they were traced at, some 2.6 times their own: drawn at K they would reach
+// past the Lido into the open sea, the lagoon being drawn at its true size.)
+use super::harbour::SHIPS;
 /// The Grand Canal's width, the rii's, the Canal Salso's.
 const GRAND: f32 = 0.11;
 const RIO: f32 = 0.024;

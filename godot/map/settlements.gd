@@ -32,7 +32,8 @@ const CLOSE_UP_TO := [260.0, 380.0]
 const FLAT_CLOSE_UP_TO := [70.0, 100.0]
 
 ## The lands whose seats are built as towns, in longitude and latitude: Italy with its islands (the user, 15
-## November: "Northern Italy first", then on).
+## November: "Northern Italy first", then on). The built region, where everything on the land stands at one scale
+## (P-62): crates/mapmesh/src/built.rs holds the same polygons; change both together.
 const ITALY := [
 	[Vector2(6.6, 43.5), Vector2(6.6, 46.05), Vector2(13.7, 46.2), Vector2(13.7, 45.8), Vector2(13.88, 45.68),
 		Vector2(14.22, 45.35), Vector2(14.22, 44.7), Vector2(14.1, 43.5), Vector2(15.1, 42.4), Vector2(16.2, 42.0),
@@ -67,7 +68,8 @@ const TOWN_SEEN_TO := 70.0
 const SMALL_SEEN_TO := 45.0
 ## How far from the camera an inland town's houses are drawn each its own (crates/mapmesh's City::near); beyond, each
 ## run of them wall to wall as one long house (City::far), far fewer faces to draw where a house is a few pixels.
-const HOUSES_SEEN_TO := 3.5
+## (At the one scale of K = 5, P-62, a house is twice as large as it was at 2.5, so as many pixels twice as far.)
+const HOUSES_SEEN_TO := 5.5
 const GROUND_SEEN_TO := 60.0
 const SMALL_GROUND_SEEN_TO := 40.0
 const SHADOWS_SEEN_TO := 8.0

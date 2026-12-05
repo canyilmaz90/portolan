@@ -1009,6 +1009,16 @@ func _bench(dir: String, views_only: bool) -> void:
 		["legnano-low", map.project(8.915, 45.598), 1.0, 160.0, 40.0],
 		["figline-low", map.project(11.472, 43.620), 1.3, 160.0, 40.0],
 		["pisa-low", map.project(10.400, 43.718), 1.3, 160.0, 40.0],
+		# P-62's k = 5 trial (5 December): Florence close at the old lowest height, open country in the Chianti with its
+		# woods' edge, the Po by Cremona, and the new lowest camera over Siena, Florence and a small town (Certaldo, 2.6
+		# hectares within its walls).
+		["k5-florence-close", map.project(11.256, 43.771), 1.0, 160.0, 45.0],
+		["k5-chianti", map.project(11.30, 43.47), 3.0, 30.0, 45.0],
+		["k5-chianti-close", map.project(11.31, 43.475), 1.3, 30.0, 42.0],
+		["k5-cremona", map.project(10.02, 45.12), 3.5, 0.0, 45.0],
+		["k5-siena-lowest", map.project(11.331, 43.318), MapCamera.MIN_HEIGHT, 200.0, 40.0],
+		["k5-florence-lowest", map.project(11.256, 43.771), MapCamera.MIN_HEIGHT, 160.0, 42.0],
+		["k5-village-lowest", map.project(11.0392, 43.5477), MapCamera.MIN_HEIGHT, 20.0, 42.0],
 		["perugia", map.project(12.389, 43.111), 4.0],
 		["ferrara", map.project(11.62, 44.836), 4.0],
 		["ferrara-close", map.project(11.62, 44.836), 2.2, 0.0, 45.0],

@@ -6,14 +6,15 @@
 //! bay, or two short ones closing an inlet).
 //!
 //! Its ships, cranes and goods are built at the old measure and drawn `SHIPS` times as large (`scaled`), so that a
-//! galley is some forty metres long as the houses are some seven metres wide, each as much larger than life.
+//! galley stands `K` times its forty metres as the houses stand `K` times their seven: the one scale (P-62).
 
 use super::inland::Survey;
 use super::*;
 
-/// How much smaller than the old ports drew them its ships, cranes and goods are drawn: a galley some 0.12 of the
-/// layout long (some 40 metres in life, drawn as the houses are), a carrack a little less.
-const SHIPS: f32 = 0.33;
+/// How much smaller than the old ports drew them its ships, cranes and goods are drawn: at the one scale (`K`), a
+/// great galley of some 40 metres in life (built 0.38 long at the old measure) drawn K times its length, a carrack
+/// of 30 to 35 metres a little less, a boat of 10 to 13.
+pub(super) const SHIPS: f32 = 40.0 * K / UNIT_METRES / 0.38;
 
 /// What a surveyed harbour holds (`towns-1490.json`'s `laid.harbour`).
 #[derive(serde::Deserialize)]
@@ -72,9 +73,6 @@ struct Light {
 #[serde(rename_all = "camelCase")]
 struct Islet {
     outline: Vec<[f32; 2]>,
-    /// Where the castle it bears stands (its front), about which both are drawn at the great buildings' measure.
-    #[serde(default)]
-    anchor: Option<[f32; 2]>,
     /// Its rock's height over the water, metres.
     high: f32,
     /// The causeway to it, from the shore.
@@ -218,8 +216,8 @@ fn along_shore(ground: &Ground, a: P2, b: P2) -> Vec<P2> {
 /// layout unit a metre across, and up).
 pub(super) fn laid(out: &mut Geometry, ground: &Ground, survey: &Survey, works: &Works, s: &Stones, rng: &mut Rng) {
     let per_m = survey.per_m;
-    // Heights as its great buildings are drawn (`named`'s `Mason::v` at the town's `grand`).
-    let up = 1.25 * 1.6 * per_m;
+    // Heights at the one scale, as its great buildings' (P-62: no factor of their own).
+    let up = per_m;
     let harbour_middle = {
         let all: Vec<P2> = works.anchorage.iter().map(|p| survey.place(*p)).collect();
         if all.is_empty() {
@@ -237,27 +235,24 @@ pub(super) fn laid(out: &mut Geometry, ground: &Ground, survey: &Survey, works: 
         let head = path[path.len() - 1];
         let way = unit(sub(head, path[path.len() - 2]));
         match m.head.as_str() {
-            "light" => light(out, head, way, (9.0 * per_m * 1.6, 30.0 * up, 0.0), true, s),
+            "light" => light(out, head, way, (9.0 * per_m, 30.0 * up, 0.0), true, s),
             "tower" => {
                 out.prism(head, &ngon(head, 0.8 * m.wide * per_m, 10, 0.0), -0.02, 3.0 * up, s.pale, STONE);
-                out.tower(&ngon(head, 6.0 * 1.6 * per_m, 8, 0.0), 14.0 * up, s.pale, Some((5.0 * up, s.tiles)));
+                out.tower(&ngon(head, 6.0 * per_m, 8, 0.0), 14.0 * up, s.pale, Some((5.0 * up, s.tiles)));
             }
             _ => {}
         }
     }
     for l in &works.lights {
         let at = survey.place(l.at);
-        light(out, at, [1.0, 0.0], (l.side * 1.6 * per_m, l.high * up, l.rock * per_m), l.lantern, s);
+        light(out, at, [1.0, 0.0], (l.side * per_m, l.high * up, l.rock * per_m), l.lantern, s);
     }
     for islet in &works.islets {
         let outline: Vec<P2> = islet.outline.iter().map(|p| survey.place(*p)).collect();
         if outline.len() < 3 {
             continue;
         }
-        // The rock at the measure of the castle it bears (its great buildings' `grand`, 1.6, about the castle's own
-        // place), so the castle stands on it as it did, not over the sea.
-        let about = islet.anchor.map_or_else(|| middle(&outline), |a| survey.place(a));
-        let outline: Vec<P2> = outline.iter().map(|p| add(about, mul(sub(*p, about), 1.6))).collect();
+        // (The rock at the one scale, as the castle it bears: P-62.)
         let c = middle(&outline);
         out.prism(c, &outline, -0.02, islet.high * up, rgb(0.37, 0.34, 0.29), STONE);
         // Its causeway from the rock to the shore it leads to (Santa Lucia, under Pizzofalcone), however far the
@@ -295,7 +290,7 @@ pub(super) fn laid(out: &mut Geometry, ground: &Ground, survey: &Survey, works: 
         crane_at(out, add(lerp(root, end, 0.15), mul(turn(way), 0.03)), way);
         goods(out, lerp(root, end, 0.6), 2.0 * up, rng);
         // (Alongside, clear of the pier: its half width, a galley's half beam and a little water between.)
-        let off = 6.0 * per_m + 0.045;
+        let off = 6.0 * per_m + 0.055;
         for hand in [-1.0, 1.0] {
             let at = add(lerp(root, end, 0.6), mul(turn(way), hand * off));
             if rng.chance(0.75) && in_water(ground, at) {
@@ -307,7 +302,7 @@ pub(super) fn laid(out: &mut Geometry, ground: &Ground, survey: &Survey, works: 
         let line: Vec<P2> = works.arsenal.iter().map(|p| survey.place(*p)).collect();
         arsenal(out, ground, &line, (per_m, up), s, rng);
     }
-    // The ships ride at anchor clear of the moles and piers (a great ship some 0.16 long at the ships' measure: its
+    // The ships ride at anchor clear of the moles and piers (a great ship some 0.19 long at the ships' measure: its
     // half length and a little water from the stone), moved off one that its anchorage lies on.
     let works_lines: Vec<(Vec<P2>, f32)> = works
         .moles
@@ -321,7 +316,7 @@ pub(super) fn laid(out: &mut Geometry, ground: &Ground, survey: &Survey, works: 
     for p in &works.anchorage {
         let mut at = survey.place(*p);
         for _ in 0..40 {
-            if gap(at) >= 0.11 {
+            if gap(at) >= 0.135 {
                 break;
             }
             let e = 0.01;
@@ -329,7 +324,7 @@ pub(super) fn laid(out: &mut Geometry, ground: &Ground, survey: &Survey, works: 
                 [gap(add(at, [e, 0.0])) - gap(sub(at, [e, 0.0])), gap(add(at, [0.0, e])) - gap(sub(at, [0.0, e]))];
             at = add(at, mul(unit(add(push, [1e-6, 0.0])), 0.015));
         }
-        if in_water(ground, at) && gap(at) >= 0.11 {
+        if in_water(ground, at) && gap(at) >= 0.135 {
             let lying = wind + rng.range(-0.2, 0.2);
             ship(out, at, [lying.cos(), lying.sin()], 0, false, rng);
         }
@@ -340,7 +335,7 @@ pub(super) fn laid(out: &mut Geometry, ground: &Ground, survey: &Survey, works: 
 /// The arsenal: its long sheds side by side behind their own slipways, open to the water, along `line`.
 fn arsenal(out: &mut Geometry, ground: &Ground, line: &[P2], (per_m, up): (f32, f32), s: &Stones, rng: &mut Rng) {
     let path = Line::new(line.to_vec());
-    let bay = 14.0 * per_m * 1.6;
+    let bay = 14.0 * per_m;
     let mut a = 0.5 * bay;
     let brick = rgb(0.72, 0.56, 0.42);
     while a + 0.5 * bay < path.length() {
@@ -348,7 +343,7 @@ fn arsenal(out: &mut Geometry, ground: &Ground, line: &[P2], (per_m, up): (f32, 
         let n = turn(u);
         let inland =
             if ground.shore(add(p, mul(n, 0.05))) > ground.shore(sub(p, mul(n, 0.05))) { n } else { mul(n, -1.0) };
-        let (front, back) = (add(p, mul(inland, 0.01)), add(p, mul(inland, 0.01 + 60.0 * per_m * 1.6)));
+        let (front, back) = (add(p, mul(inland, 0.01)), add(p, mul(inland, 0.01 + 60.0 * per_m)));
         let half = mul(u, 0.45 * bay);
         let shed = [sub(front, half), add(front, half), add(back, half), sub(back, half)];
         if shed.iter().all(|q| ground.shore(*q) > -0.01) {
@@ -469,9 +464,9 @@ pub(super) fn by_rule(
         Haven::Canal(_) | Haven::Quay => (vec![], vec![]),
     };
     let inside = frame.at(mid, -0.45 * basin);
-    // A mole some 25 metres across and 3 high, as the town's great buildings are drawn.
+    // A mole some 18 metres across and 3 high, at the one scale (`K`) as the town.
     let m = 1.0 / ground.metres_a_unit(frame.at(mid, 0.0));
-    let (per_m, up) = (2.5 * m, 1.25 * 1.6 * 2.5 * m);
+    let (per_m, up) = (K * m, K * m);
     for path in [&outer, &inner] {
         if path.len() > 1 {
             mole(out, path, 18.0 * per_m, 3.0 * up, inside, s.pale);
@@ -479,14 +474,14 @@ pub(super) fn by_rule(
     }
     if outer.len() > 5 && port.has("lighthouse") {
         let head = outer[outer.len() - 1];
-        light(out, head, unit(sub(head, outer[outer.len() - 2])), (9.0 * 1.6 * per_m, 30.0 * up, 0.0), true, s);
+        light(out, head, unit(sub(head, outer[outer.len() - 2])), (9.0 * per_m, 30.0 * up, 0.0), true, s);
     } else if outer.len() > 5 && port.has("sea-fort") {
         let head = outer[outer.len() - 1];
-        out.tower(&ngon(head, 6.0 * 1.6 * per_m, 8, 0.0), 14.0 * up, s.pale, Some((5.0 * up, s.tiles)));
+        out.tower(&ngon(head, 6.0 * per_m, 8, 0.0), 14.0 * up, s.pale, Some((5.0 * up, s.tiles)));
     }
     if inner.len() > 4 && port.has("sea-fort") {
         let head = inner[inner.len() - 1];
-        out.tower(&ngon(head, 6.0 * 1.6 * per_m, 8, 0.0), 14.0 * up, s.pale, Some((5.0 * up, s.tiles)));
+        out.tower(&ngon(head, 6.0 * per_m, 8, 0.0), 14.0 * up, s.pale, Some((5.0 * up, s.tiles)));
     }
     if haven == Haven::Inlet && outer.len() > 2 && inner.len() > 2 {
         let (a, b) = (outer[outer.len() - 1], inner[inner.len() - 1]);

@@ -93,6 +93,7 @@ void fragment() {
 	ALBEDO = dark;
 	// Only nearer the camera's focus than most of the trees: further off a tree's shadow is a speck among the canopy's
 	// own shade, and costs as much as a near one.
-	float near = 1.0 - smoothstep(0.42 * forest_near.w, 0.55 * forest_near.w, length(v_map_xz - forest_near.xy));
+	vec4 lat_near = lattice_near();
+	float near = 1.0 - smoothstep(0.42 * lat_near.w, 0.55 * lat_near.w, length(v_map_xz - lat_near.xy));
 	ALPHA = strength * smoothstep(0.08, 0.65, a) * smoothstep(0.1, 0.9, shore) * near;
 }
